@@ -9,6 +9,7 @@ namespace commercetools.Sdk.CheckoutApi.Models.Responses
     [SubTypeDiscriminator("application_disabled", typeof(commercetools.Sdk.CheckoutApi.Models.Responses.ApplicationDeactivated))]
     [SubTypeDiscriminator("cart_emptied_during_checkout", typeof(commercetools.Sdk.CheckoutApi.Models.Responses.CartEmptiedDuringCheckout))]
     [SubTypeDiscriminator("cart_empty", typeof(commercetools.Sdk.CheckoutApi.Models.Responses.CartEmpty))]
+    [SubTypeDiscriminator("cart_invalid_state", typeof(commercetools.Sdk.CheckoutApi.Models.Responses.CartInvalidStateError))]
     [SubTypeDiscriminator("cart_not_found", typeof(commercetools.Sdk.CheckoutApi.Models.Responses.CartNotFound))]
     [SubTypeDiscriminator("cart_with_existing_payment", typeof(commercetools.Sdk.CheckoutApi.Models.Responses.CartWithExistingPayment))]
     [SubTypeDiscriminator("checkout_cancelled", typeof(commercetools.Sdk.CheckoutApi.Models.Responses.CheckoutCancelled))]
@@ -108,6 +109,12 @@ namespace commercetools.Sdk.CheckoutApi.Models.Responses
         static commercetools.Sdk.CheckoutApi.Models.Responses.CartEmpty CartEmpty(Action<commercetools.Sdk.CheckoutApi.Models.Responses.CartEmpty> init = null)
         {
             var t = new commercetools.Sdk.CheckoutApi.Models.Responses.CartEmpty();
+            init?.Invoke(t);
+            return t;
+        }
+        static commercetools.Sdk.CheckoutApi.Models.Responses.CartInvalidStateError CartInvalidState(Action<commercetools.Sdk.CheckoutApi.Models.Responses.CartInvalidStateError> init = null)
+        {
+            var t = new commercetools.Sdk.CheckoutApi.Models.Responses.CartInvalidStateError();
             init?.Invoke(t);
             return t;
         }
