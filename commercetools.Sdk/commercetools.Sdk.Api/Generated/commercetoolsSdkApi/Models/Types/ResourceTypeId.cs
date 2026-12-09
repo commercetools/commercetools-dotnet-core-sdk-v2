@@ -82,6 +82,9 @@ namespace commercetools.Sdk.Api.Models.Types
         [Description("payment-method-info")]
         PaymentMethodInfo,
 
+        [Description("product-discount")]
+        ProductDiscount,
+
         [Description("product-price")]
         ProductPrice,
 
@@ -214,6 +217,9 @@ namespace commercetools.Sdk.Api.Models.Types
         public static IResourceTypeId PaymentMethodInfo = new ResourceTypeIdWrapper
         { Value = ResourceTypeId.PaymentMethodInfo, JsonName = "payment-method-info" };
 
+        public static IResourceTypeId ProductDiscount = new ResourceTypeIdWrapper
+        { Value = ResourceTypeId.ProductDiscount, JsonName = "product-discount" };
+
         public static IResourceTypeId ProductPrice = new ResourceTypeIdWrapper
         { Value = ResourceTypeId.ProductPrice, JsonName = "product-price" };
 
@@ -280,6 +286,7 @@ namespace commercetools.Sdk.Api.Models.Types
                  PaymentInterfaceInteraction ,
                  PaymentMethod ,
                  PaymentMethodInfo ,
+                 ProductDiscount ,
                  ProductPrice ,
                  ProductSelection ,
                  Quote ,

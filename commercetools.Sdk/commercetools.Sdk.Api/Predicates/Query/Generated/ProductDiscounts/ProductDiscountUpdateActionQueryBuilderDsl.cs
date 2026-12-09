@@ -52,6 +52,18 @@ namespace commercetools.Sdk.Api.Predicates.Query.ProductDiscounts
             return new CombinationQueryPredicate<ProductDiscountUpdateActionQueryBuilderDsl>(fn.Invoke(commercetools.Sdk.Api.Predicates.Query.ProductDiscounts.ProductDiscountChangeValueActionQueryBuilderDsl.Of()),
                 ProductDiscountUpdateActionQueryBuilderDsl.Of);
         }
+        public CombinationQueryPredicate<ProductDiscountUpdateActionQueryBuilderDsl> AsSetCustomField(
+            Func<commercetools.Sdk.Api.Predicates.Query.ProductDiscounts.ProductDiscountSetCustomFieldActionQueryBuilderDsl, CombinationQueryPredicate<commercetools.Sdk.Api.Predicates.Query.ProductDiscounts.ProductDiscountSetCustomFieldActionQueryBuilderDsl>> fn)
+        {
+            return new CombinationQueryPredicate<ProductDiscountUpdateActionQueryBuilderDsl>(fn.Invoke(commercetools.Sdk.Api.Predicates.Query.ProductDiscounts.ProductDiscountSetCustomFieldActionQueryBuilderDsl.Of()),
+                ProductDiscountUpdateActionQueryBuilderDsl.Of);
+        }
+        public CombinationQueryPredicate<ProductDiscountUpdateActionQueryBuilderDsl> AsSetCustomType(
+            Func<commercetools.Sdk.Api.Predicates.Query.ProductDiscounts.ProductDiscountSetCustomTypeActionQueryBuilderDsl, CombinationQueryPredicate<commercetools.Sdk.Api.Predicates.Query.ProductDiscounts.ProductDiscountSetCustomTypeActionQueryBuilderDsl>> fn)
+        {
+            return new CombinationQueryPredicate<ProductDiscountUpdateActionQueryBuilderDsl>(fn.Invoke(commercetools.Sdk.Api.Predicates.Query.ProductDiscounts.ProductDiscountSetCustomTypeActionQueryBuilderDsl.Of()),
+                ProductDiscountUpdateActionQueryBuilderDsl.Of);
+        }
         public CombinationQueryPredicate<ProductDiscountUpdateActionQueryBuilderDsl> AsSetDescription(
             Func<commercetools.Sdk.Api.Predicates.Query.ProductDiscounts.ProductDiscountSetDescriptionActionQueryBuilderDsl, CombinationQueryPredicate<commercetools.Sdk.Api.Predicates.Query.ProductDiscounts.ProductDiscountSetDescriptionActionQueryBuilderDsl>> fn)
         {
