@@ -90,6 +90,7 @@ namespace commercetools.Sdk.Api.Models.Errors
     [SubTypeDiscriminator("ProductAssignmentMissing", typeof(commercetools.Sdk.Api.Models.Errors.ProductAssignmentMissingError))]
     [SubTypeDiscriminator("ProductPresentWithDifferentVariantSelection", typeof(commercetools.Sdk.Api.Models.Errors.ProductPresentWithDifferentVariantSelectionError))]
     [SubTypeDiscriminator("ProductSearchNotEnabled", typeof(commercetools.Sdk.Api.Models.Agents.AgentProductSearchNotEnabledError))]
+    [SubTypeDiscriminator("ProductsNotAvailable", typeof(commercetools.Sdk.Api.Models.Agents.AgentProductsNotAvailableError))]
     [SubTypeDiscriminator("ProductsNotFound", typeof(commercetools.Sdk.Api.Models.Agents.AgentProductsNotFoundError))]
     [SubTypeDiscriminator("ProjectNotConfiguredForLanguages", typeof(commercetools.Sdk.Api.Models.Errors.ProjectNotConfiguredForLanguagesError))]
     [SubTypeDiscriminator("QueryComplexityLimitExceeded", typeof(commercetools.Sdk.Api.Models.Errors.QueryComplexityLimitExceededError))]
@@ -631,6 +632,12 @@ namespace commercetools.Sdk.Api.Models.Errors
         static commercetools.Sdk.Api.Models.Agents.AgentProductSearchNotEnabledError ProductSearchNotEnabled(Action<commercetools.Sdk.Api.Models.Agents.AgentProductSearchNotEnabledError> init = null)
         {
             var t = new commercetools.Sdk.Api.Models.Agents.AgentProductSearchNotEnabledError();
+            init?.Invoke(t);
+            return t;
+        }
+        static commercetools.Sdk.Api.Models.Agents.AgentProductsNotAvailableError ProductsNotAvailable(Action<commercetools.Sdk.Api.Models.Agents.AgentProductsNotAvailableError> init = null)
+        {
+            var t = new commercetools.Sdk.Api.Models.Agents.AgentProductsNotAvailableError();
             init?.Invoke(t);
             return t;
         }
