@@ -37,6 +37,11 @@ namespace commercetools.Sdk.Api.Client.RequestBuilders.Extensions
         }
 
 
+        public ByProjectKeyExtensionsValidateRequestBuilder Validate()
+        {
+            return new ByProjectKeyExtensionsValidateRequestBuilder(ApiHttpClient, SerializerService, ProjectKey);
+        }
+
         public ByProjectKeyExtensionsKeyByKeyRequestBuilder WithKey(string key)
         {
             return new ByProjectKeyExtensionsKeyByKeyRequestBuilder(ApiHttpClient, SerializerService, ProjectKey, key);

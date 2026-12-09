@@ -34,6 +34,12 @@ namespace commercetools.Sdk.Api.Predicates.Query.ProductDiscounts
             return new CombinationQueryPredicate<ProductDiscountValueQueryBuilderDsl>(fn.Invoke(commercetools.Sdk.Api.Predicates.Query.ProductDiscounts.ProductDiscountValueExternalQueryBuilderDsl.Of()),
                 ProductDiscountValueQueryBuilderDsl.Of);
         }
+        public CombinationQueryPredicate<ProductDiscountValueQueryBuilderDsl> AsFixed(
+            Func<commercetools.Sdk.Api.Predicates.Query.ProductDiscounts.ProductDiscountValueFixedQueryBuilderDsl, CombinationQueryPredicate<commercetools.Sdk.Api.Predicates.Query.ProductDiscounts.ProductDiscountValueFixedQueryBuilderDsl>> fn)
+        {
+            return new CombinationQueryPredicate<ProductDiscountValueQueryBuilderDsl>(fn.Invoke(commercetools.Sdk.Api.Predicates.Query.ProductDiscounts.ProductDiscountValueFixedQueryBuilderDsl.Of()),
+                ProductDiscountValueQueryBuilderDsl.Of);
+        }
         public CombinationQueryPredicate<ProductDiscountValueQueryBuilderDsl> AsRelative(
             Func<commercetools.Sdk.Api.Predicates.Query.ProductDiscounts.ProductDiscountValueRelativeQueryBuilderDsl, CombinationQueryPredicate<commercetools.Sdk.Api.Predicates.Query.ProductDiscounts.ProductDiscountValueRelativeQueryBuilderDsl>> fn)
         {

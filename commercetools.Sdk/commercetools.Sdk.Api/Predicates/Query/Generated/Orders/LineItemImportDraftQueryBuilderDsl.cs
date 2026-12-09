@@ -78,6 +78,21 @@ namespace commercetools.Sdk.Api.Predicates.Query.Orders
                 LineItemImportDraftQueryBuilderDsl.Of);
         }
 
+        public IComparisonPredicateBuilder<LineItemImportDraftQueryBuilderDsl, string> PriceMode()
+        {
+            return new ComparisonPredicateBuilder<LineItemImportDraftQueryBuilderDsl, string>(BinaryQueryPredicate.Of().Left(new ConstantQueryPredicate("priceMode")),
+            p => new CombinationQueryPredicate<LineItemImportDraftQueryBuilderDsl>(p, LineItemImportDraftQueryBuilderDsl.Of),
+            PredicateFormatter.Format);
+        }
+        public CombinationQueryPredicate<LineItemImportDraftQueryBuilderDsl> TotalPrice(
+            Func<commercetools.Sdk.Api.Predicates.Query.Common.MoneyQueryBuilderDsl, CombinationQueryPredicate<commercetools.Sdk.Api.Predicates.Query.Common.MoneyQueryBuilderDsl>> fn)
+        {
+            return new CombinationQueryPredicate<LineItemImportDraftQueryBuilderDsl>(ContainerQueryPredicate.Of()
+                .Parent(ConstantQueryPredicate.Of().Constant("totalPrice"))
+                .Inner(fn.Invoke(commercetools.Sdk.Api.Predicates.Query.Common.MoneyQueryBuilderDsl.Of())),
+                LineItemImportDraftQueryBuilderDsl.Of);
+        }
+
         public CombinationQueryPredicate<LineItemImportDraftQueryBuilderDsl> DistributionChannel(
             Func<commercetools.Sdk.Api.Predicates.Query.Channels.ChannelResourceIdentifierQueryBuilderDsl, CombinationQueryPredicate<commercetools.Sdk.Api.Predicates.Query.Channels.ChannelResourceIdentifierQueryBuilderDsl>> fn)
         {

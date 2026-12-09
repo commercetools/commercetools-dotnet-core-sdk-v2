@@ -82,20 +82,17 @@ namespace commercetools.Sdk.Api.Models.Types
         [Description("payment-method-info")]
         PaymentMethodInfo,
 
+        [Description("product-discount")]
+        ProductDiscount,
+
         [Description("product-price")]
         ProductPrice,
 
         [Description("product-selection")]
         ProductSelection,
 
-        [Description("product-tailoring")]
-        ProductTailoring,
-
         [Description("quote")]
         Quote,
-
-        [Description("reservation")]
-        Reservation,
 
         [Description("review")]
         Review,
@@ -220,20 +217,17 @@ namespace commercetools.Sdk.Api.Models.Types
         public static IResourceTypeId PaymentMethodInfo = new ResourceTypeIdWrapper
         { Value = ResourceTypeId.PaymentMethodInfo, JsonName = "payment-method-info" };
 
+        public static IResourceTypeId ProductDiscount = new ResourceTypeIdWrapper
+        { Value = ResourceTypeId.ProductDiscount, JsonName = "product-discount" };
+
         public static IResourceTypeId ProductPrice = new ResourceTypeIdWrapper
         { Value = ResourceTypeId.ProductPrice, JsonName = "product-price" };
 
         public static IResourceTypeId ProductSelection = new ResourceTypeIdWrapper
         { Value = ResourceTypeId.ProductSelection, JsonName = "product-selection" };
 
-        public static IResourceTypeId ProductTailoring = new ResourceTypeIdWrapper
-        { Value = ResourceTypeId.ProductTailoring, JsonName = "product-tailoring" };
-
         public static IResourceTypeId Quote = new ResourceTypeIdWrapper
         { Value = ResourceTypeId.Quote, JsonName = "quote" };
-
-        public static IResourceTypeId Reservation = new ResourceTypeIdWrapper
-        { Value = ResourceTypeId.Reservation, JsonName = "reservation" };
 
         public static IResourceTypeId Review = new ResourceTypeIdWrapper
         { Value = ResourceTypeId.Review, JsonName = "review" };
@@ -292,11 +286,10 @@ namespace commercetools.Sdk.Api.Models.Types
                  PaymentInterfaceInteraction ,
                  PaymentMethod ,
                  PaymentMethodInfo ,
+                 ProductDiscount ,
                  ProductPrice ,
                  ProductSelection ,
-                 ProductTailoring ,
                  Quote ,
-                 Reservation ,
                  Review ,
                  RecurringOrder ,
                  Shipping ,

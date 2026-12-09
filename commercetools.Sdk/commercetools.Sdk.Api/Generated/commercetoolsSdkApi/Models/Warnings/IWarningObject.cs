@@ -10,6 +10,7 @@ namespace commercetools.Sdk.Api.Models.Warnings
     [SubTypeDiscriminator("CannotUpdateReservation", typeof(commercetools.Sdk.Api.Models.Warnings.CannotUpdateReservationWarning))]
     [SubTypeDiscriminator("FileNotProcessed", typeof(commercetools.Sdk.Api.Models.Agents.AgentFileNotProcessedWarning))]
     [SubTypeDiscriminator("ImageProcessingOngoing", typeof(commercetools.Sdk.Api.Models.Warnings.ImageProcessingOngoingWarning))]
+    [SubTypeDiscriminator("ProductsNotAvailable", typeof(commercetools.Sdk.Api.Models.Agents.AgentProductsNotAvailableWarning))]
     [SubTypeDiscriminator("ProductsNotFound", typeof(commercetools.Sdk.Api.Models.Agents.AgentProductsNotFoundWarning))]
     [SubTypeDiscriminator("StoreSettingOngoing", typeof(commercetools.Sdk.Api.Models.Warnings.StoreSettingOngoingWarning))]
     public partial interface IWarningObject
@@ -45,6 +46,12 @@ namespace commercetools.Sdk.Api.Models.Warnings
         static commercetools.Sdk.Api.Models.Warnings.ImageProcessingOngoingWarning ImageProcessingOngoing(Action<commercetools.Sdk.Api.Models.Warnings.ImageProcessingOngoingWarning> init = null)
         {
             var t = new commercetools.Sdk.Api.Models.Warnings.ImageProcessingOngoingWarning();
+            init?.Invoke(t);
+            return t;
+        }
+        static commercetools.Sdk.Api.Models.Agents.AgentProductsNotAvailableWarning ProductsNotAvailable(Action<commercetools.Sdk.Api.Models.Agents.AgentProductsNotAvailableWarning> init = null)
+        {
+            var t = new commercetools.Sdk.Api.Models.Agents.AgentProductsNotAvailableWarning();
             init?.Invoke(t);
             return t;
         }
