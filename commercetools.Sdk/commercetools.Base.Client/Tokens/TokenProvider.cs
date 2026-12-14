@@ -38,7 +38,7 @@ namespace commercetools.Base.Client.Tokens
                     _cacheLock.EnterWriteLock();
                     try
                     {
-                        if (_tokenTask == null || _tokenTask.IsCompleted && _tokenTask.Result.Expired)
+                        if (RequiresNewRequest(_tokenTask))
                         {
                             var t = new TaskCompletionSource<Token>();
                             GetToken(t);
@@ -62,7 +62,7 @@ namespace commercetools.Base.Client.Tokens
                 _cacheLock.EnterWriteLock();
                 try
                 {
-                    if (_tokenTask == null || _tokenTask.IsCompleted && _tokenTask.Result.Expired)
+                    if (RequiresNewRequest(_tokenTask))
                     {
                         var t = new TaskCompletionSource<Token>();
                         RefreshToken(t, token);
@@ -84,6 +84,12 @@ namespace commercetools.Base.Client.Tokens
                 }
                 return _tokenStoreManager.Token;
             }
+        }
+
+        private static bool RequiresNewRequest(Task<Token> tokenTask)
+        {
+            return tokenTask == null
+                   || tokenTask.IsCompleted && (!tokenTask.IsCompletedSuccessfully || tokenTask.Result.Expired);
         }
 
         public IClientConfiguration ClientConfiguration { get; set; }
@@ -125,7 +131,7 @@ namespace commercetools.Base.Client.Tokens
                 _cacheLock.EnterWriteLock();
                 try
                 {
-                    if (_tokenTask == null || _tokenTask.IsCompleted && _tokenTask.Result.Expired)
+                    if (RequiresNewRequest(_tokenTask))
                     {
                         var t = new TaskCompletionSource<Token>();
                         GetToken(t);
@@ -145,7 +151,7 @@ namespace commercetools.Base.Client.Tokens
             _cacheLock.EnterWriteLock();
             try
             {
-                if (_tokenTask == null || _tokenTask.IsCompleted && _tokenTask.Result.Expired)
+                if (RequiresNewRequest(_tokenTask))
                 {
                     var t = new TaskCompletionSource<Token>();
                     RefreshToken(t, token);
