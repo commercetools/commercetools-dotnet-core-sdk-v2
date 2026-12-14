@@ -10,6 +10,8 @@ namespace commercetools.Sdk.Api.Models.ProductDiscounts
     [SubTypeDiscriminator("changePredicate", typeof(commercetools.Sdk.Api.Models.ProductDiscounts.ProductDiscountChangePredicateAction))]
     [SubTypeDiscriminator("changeSortOrder", typeof(commercetools.Sdk.Api.Models.ProductDiscounts.ProductDiscountChangeSortOrderAction))]
     [SubTypeDiscriminator("changeValue", typeof(commercetools.Sdk.Api.Models.ProductDiscounts.ProductDiscountChangeValueAction))]
+    [SubTypeDiscriminator("setCustomField", typeof(commercetools.Sdk.Api.Models.ProductDiscounts.ProductDiscountSetCustomFieldAction))]
+    [SubTypeDiscriminator("setCustomType", typeof(commercetools.Sdk.Api.Models.ProductDiscounts.ProductDiscountSetCustomTypeAction))]
     [SubTypeDiscriminator("setDescription", typeof(commercetools.Sdk.Api.Models.ProductDiscounts.ProductDiscountSetDescriptionAction))]
     [SubTypeDiscriminator("setKey", typeof(commercetools.Sdk.Api.Models.ProductDiscounts.ProductDiscountSetKeyAction))]
     [SubTypeDiscriminator("setValidFrom", typeof(commercetools.Sdk.Api.Models.ProductDiscounts.ProductDiscountSetValidFromAction))]
@@ -46,6 +48,18 @@ namespace commercetools.Sdk.Api.Models.ProductDiscounts
         static commercetools.Sdk.Api.Models.ProductDiscounts.ProductDiscountChangeValueAction ChangeValue(Action<commercetools.Sdk.Api.Models.ProductDiscounts.ProductDiscountChangeValueAction> init = null)
         {
             var t = new commercetools.Sdk.Api.Models.ProductDiscounts.ProductDiscountChangeValueAction();
+            init?.Invoke(t);
+            return t;
+        }
+        static commercetools.Sdk.Api.Models.ProductDiscounts.ProductDiscountSetCustomFieldAction SetCustomField(Action<commercetools.Sdk.Api.Models.ProductDiscounts.ProductDiscountSetCustomFieldAction> init = null)
+        {
+            var t = new commercetools.Sdk.Api.Models.ProductDiscounts.ProductDiscountSetCustomFieldAction();
+            init?.Invoke(t);
+            return t;
+        }
+        static commercetools.Sdk.Api.Models.ProductDiscounts.ProductDiscountSetCustomTypeAction SetCustomType(Action<commercetools.Sdk.Api.Models.ProductDiscounts.ProductDiscountSetCustomTypeAction> init = null)
+        {
+            var t = new commercetools.Sdk.Api.Models.ProductDiscounts.ProductDiscountSetCustomTypeAction();
             init?.Invoke(t);
             return t;
         }

@@ -10,9 +10,9 @@ namespace commercetools.Sdk.Api.Models.Agents
 
         public string Message { get; set; }
 
-        public IList<string> Products { get; set; }
+        public IList<IAgentUnresolvedProduct> UnresolvedProducts { get; set; }
 
-        public IEnumerable<string> ProductsEnumerable { set => Products = value.ToList(); }
+        public IEnumerable<IAgentUnresolvedProduct> UnresolvedProductsEnumerable { set => UnresolvedProducts = value.ToList(); }
         public AgentProductsNotFoundWarning()
         {
             this.Code = "ProductsNotFound";

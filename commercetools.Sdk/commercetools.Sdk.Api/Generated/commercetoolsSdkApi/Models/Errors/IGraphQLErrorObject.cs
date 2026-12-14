@@ -60,6 +60,7 @@ namespace commercetools.Sdk.Api.Models.Errors
     [SubTypeDiscriminator("InvalidJsonInput", typeof(commercetools.Sdk.Api.Models.Errors.GraphQLInvalidJsonInputError))]
     [SubTypeDiscriminator("InvalidOperation", typeof(commercetools.Sdk.Api.Models.Errors.GraphQLInvalidOperationError))]
     [SubTypeDiscriminator("InvalidSubject", typeof(commercetools.Sdk.Api.Models.Errors.GraphQLInvalidSubjectError))]
+    [SubTypeDiscriminator("LanguageNotConfigured", typeof(commercetools.Sdk.Api.Models.Errors.GraphQLLanguageNotConfiguredError))]
     [SubTypeDiscriminator("LanguageUsedInStores", typeof(commercetools.Sdk.Api.Models.Errors.GraphQLLanguageUsedInStoresError))]
     [SubTypeDiscriminator("LineItemQuantityAboveLimit", typeof(commercetools.Sdk.Api.Models.Errors.GraphQLLineItemQuantityAboveLimitError))]
     [SubTypeDiscriminator("LineItemQuantityBelowLimit", typeof(commercetools.Sdk.Api.Models.Errors.GraphQLLineItemQuantityBelowLimitError))]
@@ -104,6 +105,7 @@ namespace commercetools.Sdk.Api.Models.Errors
     [SubTypeDiscriminator("SearchDeactivated", typeof(commercetools.Sdk.Api.Models.Errors.GraphQLSearchDeactivatedError))]
     [SubTypeDiscriminator("SearchExecutionFailure", typeof(commercetools.Sdk.Api.Models.Errors.GraphQLSearchExecutionFailureError))]
     [SubTypeDiscriminator("SearchFacetPathNotFound", typeof(commercetools.Sdk.Api.Models.Errors.GraphQLSearchFacetPathNotFoundError))]
+    [SubTypeDiscriminator("SearchFeatureNotEnabled", typeof(commercetools.Sdk.Api.Models.Errors.GraphQLSearchFeatureNotEnabledError))]
     [SubTypeDiscriminator("SearchIndexingInProgress", typeof(commercetools.Sdk.Api.Models.Errors.GraphQLSearchIndexingInProgressError))]
     [SubTypeDiscriminator("SearchNotReady", typeof(commercetools.Sdk.Api.Models.Errors.GraphQLSearchNotReadyError))]
     [SubTypeDiscriminator("SemanticError", typeof(commercetools.Sdk.Api.Models.Errors.GraphQLSemanticErrorError))]
@@ -452,6 +454,12 @@ namespace commercetools.Sdk.Api.Models.Errors
             init?.Invoke(t);
             return t;
         }
+        static commercetools.Sdk.Api.Models.Errors.GraphQLLanguageNotConfiguredError LanguageNotConfigured(Action<commercetools.Sdk.Api.Models.Errors.GraphQLLanguageNotConfiguredError> init = null)
+        {
+            var t = new commercetools.Sdk.Api.Models.Errors.GraphQLLanguageNotConfiguredError();
+            init?.Invoke(t);
+            return t;
+        }
         static commercetools.Sdk.Api.Models.Errors.GraphQLLanguageUsedInStoresError LanguageUsedInStores(Action<commercetools.Sdk.Api.Models.Errors.GraphQLLanguageUsedInStoresError> init = null)
         {
             var t = new commercetools.Sdk.Api.Models.Errors.GraphQLLanguageUsedInStoresError();
@@ -713,6 +721,12 @@ namespace commercetools.Sdk.Api.Models.Errors
         static commercetools.Sdk.Api.Models.Errors.GraphQLSearchFacetPathNotFoundError SearchFacetPathNotFound(Action<commercetools.Sdk.Api.Models.Errors.GraphQLSearchFacetPathNotFoundError> init = null)
         {
             var t = new commercetools.Sdk.Api.Models.Errors.GraphQLSearchFacetPathNotFoundError();
+            init?.Invoke(t);
+            return t;
+        }
+        static commercetools.Sdk.Api.Models.Errors.GraphQLSearchFeatureNotEnabledError SearchFeatureNotEnabled(Action<commercetools.Sdk.Api.Models.Errors.GraphQLSearchFeatureNotEnabledError> init = null)
+        {
+            var t = new commercetools.Sdk.Api.Models.Errors.GraphQLSearchFeatureNotEnabledError();
             init?.Invoke(t);
             return t;
         }

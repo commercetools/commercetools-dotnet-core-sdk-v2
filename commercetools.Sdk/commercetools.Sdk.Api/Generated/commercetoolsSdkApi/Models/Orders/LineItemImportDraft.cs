@@ -27,6 +27,10 @@ namespace commercetools.Sdk.Api.Models.Orders
 
         public ITaxedPriceDraft TaxedPrice { get; set; }
 
+        public ILineItemPriceMode PriceMode { get; set; }
+
+        public IMoney TotalPrice { get; set; }
+
         public IChannelResourceIdentifier DistributionChannel { get; set; }
 
         public IChannelResourceIdentifier SupplyChannel { get; set; }

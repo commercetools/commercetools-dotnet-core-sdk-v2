@@ -78,6 +78,15 @@ namespace commercetools.Sdk.Api.Predicates.Query.ProductDiscounts
             p => new CombinationQueryPredicate<ProductDiscountDraftQueryBuilderDsl>(p, ProductDiscountDraftQueryBuilderDsl.Of),
             PredicateFormatter.Format);
         }
+        public CombinationQueryPredicate<ProductDiscountDraftQueryBuilderDsl> Custom(
+            Func<commercetools.Sdk.Api.Predicates.Query.Types.CustomFieldsDraftQueryBuilderDsl, CombinationQueryPredicate<commercetools.Sdk.Api.Predicates.Query.Types.CustomFieldsDraftQueryBuilderDsl>> fn)
+        {
+            return new CombinationQueryPredicate<ProductDiscountDraftQueryBuilderDsl>(ContainerQueryPredicate.Of()
+                .Parent(ConstantQueryPredicate.Of().Constant("custom"))
+                .Inner(fn.Invoke(commercetools.Sdk.Api.Predicates.Query.Types.CustomFieldsDraftQueryBuilderDsl.Of())),
+                ProductDiscountDraftQueryBuilderDsl.Of);
+        }
+
 
     }
 }

@@ -1,4 +1,5 @@
 using commercetools.Sdk.Api.Models.Common;
+using commercetools.Sdk.Api.Models.Types;
 using System;
 
 namespace commercetools.Sdk.Api.Models.ProductDiscounts
@@ -23,5 +24,7 @@ namespace commercetools.Sdk.Api.Models.ProductDiscounts
         public DateTime? ValidFrom { get; set; }
 
         public DateTime? ValidUntil { get; set; }
+
+        public ICustomFieldsDraft Custom { get; set; }
     }
 }

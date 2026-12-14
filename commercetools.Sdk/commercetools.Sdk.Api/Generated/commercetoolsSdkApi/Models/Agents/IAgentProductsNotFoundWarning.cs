@@ -12,9 +12,9 @@ namespace commercetools.Sdk.Api.Models.Agents
 
         new string Message { get; set; }
 
-        IList<string> Products { get; set; }
+        IList<IAgentUnresolvedProduct> UnresolvedProducts { get; set; }
 
-        IEnumerable<string> ProductsEnumerable { set => Products = value.ToList(); }
+        IEnumerable<IAgentUnresolvedProduct> UnresolvedProductsEnumerable { set => UnresolvedProducts = value.ToList(); }
 
     }
 }

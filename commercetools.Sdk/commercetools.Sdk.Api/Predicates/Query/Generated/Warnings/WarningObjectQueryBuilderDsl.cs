@@ -34,6 +34,12 @@ namespace commercetools.Sdk.Api.Predicates.Query.Warnings
             return new CombinationQueryPredicate<WarningObjectQueryBuilderDsl>(fn.Invoke(commercetools.Sdk.Api.Predicates.Query.Agents.AgentFileNotProcessedWarningQueryBuilderDsl.Of()),
                 WarningObjectQueryBuilderDsl.Of);
         }
+        public CombinationQueryPredicate<WarningObjectQueryBuilderDsl> AsProductsNotAvailable(
+            Func<commercetools.Sdk.Api.Predicates.Query.Agents.AgentProductsNotAvailableWarningQueryBuilderDsl, CombinationQueryPredicate<commercetools.Sdk.Api.Predicates.Query.Agents.AgentProductsNotAvailableWarningQueryBuilderDsl>> fn)
+        {
+            return new CombinationQueryPredicate<WarningObjectQueryBuilderDsl>(fn.Invoke(commercetools.Sdk.Api.Predicates.Query.Agents.AgentProductsNotAvailableWarningQueryBuilderDsl.Of()),
+                WarningObjectQueryBuilderDsl.Of);
+        }
         public CombinationQueryPredicate<WarningObjectQueryBuilderDsl> AsProductsNotFound(
             Func<commercetools.Sdk.Api.Predicates.Query.Agents.AgentProductsNotFoundWarningQueryBuilderDsl, CombinationQueryPredicate<commercetools.Sdk.Api.Predicates.Query.Agents.AgentProductsNotFoundWarningQueryBuilderDsl>> fn)
         {

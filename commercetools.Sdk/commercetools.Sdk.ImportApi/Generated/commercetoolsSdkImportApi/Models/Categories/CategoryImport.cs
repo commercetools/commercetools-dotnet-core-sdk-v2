@@ -32,6 +32,10 @@ namespace commercetools.Sdk.ImportApi.Models.Categories
 
         public IEnumerable<IAsset> AssetsEnumerable { set => Assets = value.ToList(); }
 
+        public IList<IStoreKeyReference> Stores { get; set; }
+
+        public IEnumerable<IStoreKeyReference> StoresEnumerable { set => Stores = value.ToList(); }
+
         public ICustom Custom { get; set; }
     }
 }

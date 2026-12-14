@@ -1,3 +1,5 @@
+using System;
+
 // ReSharper disable CheckNamespace
 namespace commercetools.Sdk.Api.Predicates.Query.Agents
 {
@@ -25,11 +27,18 @@ namespace commercetools.Sdk.Api.Predicates.Query.Agents
             p => new CombinationQueryPredicate<AgentProductsNotFoundWarningQueryBuilderDsl>(p, AgentProductsNotFoundWarningQueryBuilderDsl.Of),
             PredicateFormatter.Format);
         }
-        public IComparableCollectionPredicateBuilder<AgentProductsNotFoundWarningQueryBuilderDsl, string> Products()
+        public CombinationQueryPredicate<AgentProductsNotFoundWarningQueryBuilderDsl> UnresolvedProducts(
+            Func<commercetools.Sdk.Api.Predicates.Query.Agents.AgentUnresolvedProductQueryBuilderDsl, CombinationQueryPredicate<commercetools.Sdk.Api.Predicates.Query.Agents.AgentUnresolvedProductQueryBuilderDsl>> fn)
         {
-            return new ComparableCollectionPredicateBuilder<AgentProductsNotFoundWarningQueryBuilderDsl, string>(BinaryQueryPredicate.Of().Left(new ConstantQueryPredicate("products")),
-            p => new CombinationQueryPredicate<AgentProductsNotFoundWarningQueryBuilderDsl>(p, AgentProductsNotFoundWarningQueryBuilderDsl.Of),
-            PredicateFormatter.Format);
+            return new CombinationQueryPredicate<AgentProductsNotFoundWarningQueryBuilderDsl>(ContainerQueryPredicate.Of()
+                .Parent(ConstantQueryPredicate.Of().Constant("unresolvedProducts"))
+                .Inner(fn.Invoke(commercetools.Sdk.Api.Predicates.Query.Agents.AgentUnresolvedProductQueryBuilderDsl.Of())),
+                AgentProductsNotFoundWarningQueryBuilderDsl.Of);
+        }
+        public ICollectionPredicateBuilder<AgentProductsNotFoundWarningQueryBuilderDsl> UnresolvedProducts()
+        {
+            return new CollectionPredicateBuilder<AgentProductsNotFoundWarningQueryBuilderDsl>(BinaryQueryPredicate.Of().Left(new ConstantQueryPredicate("unresolvedProducts")),
+                    p => new CombinationQueryPredicate<AgentProductsNotFoundWarningQueryBuilderDsl>(p, AgentProductsNotFoundWarningQueryBuilderDsl.Of));
         }
 
     }
