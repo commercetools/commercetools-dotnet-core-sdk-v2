@@ -24,6 +24,8 @@ namespace commercetools.Sdk.Api.Models.Products
 
         IEnumerable<IAttribute> AttributesEnumerable { set => Attributes = value.ToList(); }
 
+        string TaxClass { get; set; }
+
         bool? Staged { get; set; }
 
         IList<IAssetDraft> Assets { get; set; }

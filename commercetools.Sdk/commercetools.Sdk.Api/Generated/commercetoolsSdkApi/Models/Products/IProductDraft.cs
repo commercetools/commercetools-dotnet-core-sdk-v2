@@ -42,6 +42,8 @@ namespace commercetools.Sdk.Api.Models.Products
 
         ITaxCategoryResourceIdentifier TaxCategory { get; set; }
 
+        string TaxClass { get; set; }
+
         ISearchKeywords SearchKeywords { get; set; }
 
         IStateResourceIdentifier State { get; set; }
