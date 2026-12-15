@@ -27,6 +27,7 @@ namespace commercetools.Sdk.Api.Models.Variants
     [SubTypeDiscriminator("setImages", typeof(commercetools.Sdk.Api.Models.Variants.VariantSetImagesAction))]
     [SubTypeDiscriminator("setKey", typeof(commercetools.Sdk.Api.Models.Variants.VariantSetKeyAction))]
     [SubTypeDiscriminator("setSku", typeof(commercetools.Sdk.Api.Models.Variants.VariantSetSkuAction))]
+    [SubTypeDiscriminator("setTaxClass", typeof(commercetools.Sdk.Api.Models.Variants.VariantSetTaxClassAction))]
     [SubTypeDiscriminator("unpublish", typeof(commercetools.Sdk.Api.Models.Variants.VariantUnpublishAction))]
     public partial interface IVariantUpdateAction
     {
@@ -161,6 +162,12 @@ namespace commercetools.Sdk.Api.Models.Variants
         static commercetools.Sdk.Api.Models.Variants.VariantSetSkuAction SetSku(Action<commercetools.Sdk.Api.Models.Variants.VariantSetSkuAction> init = null)
         {
             var t = new commercetools.Sdk.Api.Models.Variants.VariantSetSkuAction();
+            init?.Invoke(t);
+            return t;
+        }
+        static commercetools.Sdk.Api.Models.Variants.VariantSetTaxClassAction SetTaxClass(Action<commercetools.Sdk.Api.Models.Variants.VariantSetTaxClassAction> init = null)
+        {
+            var t = new commercetools.Sdk.Api.Models.Variants.VariantSetTaxClassAction();
             init?.Invoke(t);
             return t;
         }
