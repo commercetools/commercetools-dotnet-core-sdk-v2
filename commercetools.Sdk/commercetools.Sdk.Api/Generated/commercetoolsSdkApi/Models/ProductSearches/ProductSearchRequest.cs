@@ -10,6 +10,8 @@ namespace commercetools.Sdk.Api.Models.ProductSearches
     {
         public ISearchQuery Query { get; set; }
 
+        public IProductSearchUserQuery UserQuery { get; set; }
+
         public IList<ISearchSorting> Sort { get; set; }
 
         public IEnumerable<ISearchSorting> SortEnumerable { set => Sort = value.ToList(); }
