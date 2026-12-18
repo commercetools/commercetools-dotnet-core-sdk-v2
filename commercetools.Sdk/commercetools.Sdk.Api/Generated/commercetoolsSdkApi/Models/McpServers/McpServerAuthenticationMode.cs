@@ -14,7 +14,10 @@ namespace commercetools.Sdk.Api.Models.McpServers
         ClientCredentials,
 
         [Description("CommercetoolsIdentity")]
-        CommercetoolsIdentity
+        CommercetoolsIdentity,
+
+        [Description("BuyerIdentity")]
+        BuyerIdentity
     }
 
     public class McpServerAuthenticationModeWrapper : IMcpServerAuthenticationMode
@@ -46,6 +49,9 @@ namespace commercetools.Sdk.Api.Models.McpServers
         public static IMcpServerAuthenticationMode CommercetoolsIdentity = new McpServerAuthenticationModeWrapper
         { Value = McpServerAuthenticationMode.CommercetoolsIdentity, JsonName = "CommercetoolsIdentity" };
 
+        public static IMcpServerAuthenticationMode BuyerIdentity = new McpServerAuthenticationModeWrapper
+        { Value = McpServerAuthenticationMode.BuyerIdentity, JsonName = "BuyerIdentity" };
+
         McpServerAuthenticationMode? Value { get; }
 
         static IMcpServerAuthenticationMode[] Values()
@@ -53,7 +59,8 @@ namespace commercetools.Sdk.Api.Models.McpServers
             return new[]
             {
                  ClientCredentials ,
-                 CommercetoolsIdentity
+                 CommercetoolsIdentity ,
+                 BuyerIdentity
              };
         }
         static IMcpServerAuthenticationMode FindEnum(string value)

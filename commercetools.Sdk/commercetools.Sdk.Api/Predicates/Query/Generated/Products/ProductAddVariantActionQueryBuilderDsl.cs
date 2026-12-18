@@ -72,6 +72,12 @@ namespace commercetools.Sdk.Api.Predicates.Query.Products
             return new CollectionPredicateBuilder<ProductAddVariantActionQueryBuilderDsl>(BinaryQueryPredicate.Of().Left(new ConstantQueryPredicate("attributes")),
                     p => new CombinationQueryPredicate<ProductAddVariantActionQueryBuilderDsl>(p, ProductAddVariantActionQueryBuilderDsl.Of));
         }
+        public IComparisonPredicateBuilder<ProductAddVariantActionQueryBuilderDsl, string> TaxClass()
+        {
+            return new ComparisonPredicateBuilder<ProductAddVariantActionQueryBuilderDsl, string>(BinaryQueryPredicate.Of().Left(new ConstantQueryPredicate("taxClass")),
+            p => new CombinationQueryPredicate<ProductAddVariantActionQueryBuilderDsl>(p, ProductAddVariantActionQueryBuilderDsl.Of),
+            PredicateFormatter.Format);
+        }
         public IComparisonPredicateBuilder<ProductAddVariantActionQueryBuilderDsl, bool> Staged()
         {
             return new ComparisonPredicateBuilder<ProductAddVariantActionQueryBuilderDsl, bool>(BinaryQueryPredicate.Of().Left(new ConstantQueryPredicate("staged")),

@@ -24,6 +24,15 @@ namespace commercetools.Sdk.Api.Predicates.Query.ProductSearches
                 ProductSearchRequestQueryBuilderDsl.Of);
         }
 
+        public CombinationQueryPredicate<ProductSearchRequestQueryBuilderDsl> UserQuery(
+            Func<commercetools.Sdk.Api.Predicates.Query.ProductSearches.ProductSearchUserQueryQueryBuilderDsl, CombinationQueryPredicate<commercetools.Sdk.Api.Predicates.Query.ProductSearches.ProductSearchUserQueryQueryBuilderDsl>> fn)
+        {
+            return new CombinationQueryPredicate<ProductSearchRequestQueryBuilderDsl>(ContainerQueryPredicate.Of()
+                .Parent(ConstantQueryPredicate.Of().Constant("userQuery"))
+                .Inner(fn.Invoke(commercetools.Sdk.Api.Predicates.Query.ProductSearches.ProductSearchUserQueryQueryBuilderDsl.Of())),
+                ProductSearchRequestQueryBuilderDsl.Of);
+        }
+
         public CombinationQueryPredicate<ProductSearchRequestQueryBuilderDsl> Sort(
             Func<commercetools.Sdk.Api.Predicates.Query.Searches.SearchSortingQueryBuilderDsl, CombinationQueryPredicate<commercetools.Sdk.Api.Predicates.Query.Searches.SearchSortingQueryBuilderDsl>> fn)
         {

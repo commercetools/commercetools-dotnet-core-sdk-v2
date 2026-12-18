@@ -42,6 +42,12 @@ namespace commercetools.Sdk.Api.Predicates.Query.Variants
             p => new CombinationQueryPredicate<VariantDraftQueryBuilderDsl>(p, VariantDraftQueryBuilderDsl.Of),
             PredicateFormatter.Format);
         }
+        public IComparisonPredicateBuilder<VariantDraftQueryBuilderDsl, string> TaxClass()
+        {
+            return new ComparisonPredicateBuilder<VariantDraftQueryBuilderDsl, string>(BinaryQueryPredicate.Of().Left(new ConstantQueryPredicate("taxClass")),
+            p => new CombinationQueryPredicate<VariantDraftQueryBuilderDsl>(p, VariantDraftQueryBuilderDsl.Of),
+            PredicateFormatter.Format);
+        }
         public CombinationQueryPredicate<VariantDraftQueryBuilderDsl> Images(
             Func<commercetools.Sdk.Api.Predicates.Query.Common.ImageQueryBuilderDsl, CombinationQueryPredicate<commercetools.Sdk.Api.Predicates.Query.Common.ImageQueryBuilderDsl>> fn)
         {

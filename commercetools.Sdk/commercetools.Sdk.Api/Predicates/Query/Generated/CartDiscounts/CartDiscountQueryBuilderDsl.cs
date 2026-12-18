@@ -194,6 +194,12 @@ namespace commercetools.Sdk.Api.Predicates.Query.CartDiscounts
                 CartDiscountQueryBuilderDsl.Of);
         }
 
+        public IComparisonPredicateBuilder<CartDiscountQueryBuilderDsl, bool> ParticipateInBestDealSelection()
+        {
+            return new ComparisonPredicateBuilder<CartDiscountQueryBuilderDsl, bool>(BinaryQueryPredicate.Of().Left(new ConstantQueryPredicate("participateInBestDealSelection")),
+            p => new CombinationQueryPredicate<CartDiscountQueryBuilderDsl>(p, CartDiscountQueryBuilderDsl.Of),
+            PredicateFormatter.Format);
+        }
 
     }
 }

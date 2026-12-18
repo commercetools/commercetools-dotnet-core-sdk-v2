@@ -47,5 +47,7 @@ namespace commercetools.Sdk.Api.Models.CartDiscounts
 
         IRecurringOrderScopeDraft RecurringOrderScope { get; set; }
 
+        bool? ParticipateInBestDealSelection { get; set; }
+
     }
 }

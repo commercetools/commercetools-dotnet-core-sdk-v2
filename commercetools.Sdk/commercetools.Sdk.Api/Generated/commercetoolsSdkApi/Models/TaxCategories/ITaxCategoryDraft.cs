@@ -15,6 +15,14 @@ namespace commercetools.Sdk.Api.Models.TaxCategories
 
         IEnumerable<ITaxRateDraft> RatesEnumerable { set => Rates = value.ToList(); }
 
+        IList<IManagedTaxRatesDraft> ManagedRates { get; set; }
+
+        IEnumerable<IManagedTaxRatesDraft> ManagedRatesEnumerable { set => ManagedRates = value.ToList(); }
+
+        IList<ITaxClassRatesDraft> ClassRates { get; set; }
+
+        IEnumerable<ITaxClassRatesDraft> ClassRatesEnumerable { set => ClassRates = value.ToList(); }
+
         string Key { get; set; }
 
     }

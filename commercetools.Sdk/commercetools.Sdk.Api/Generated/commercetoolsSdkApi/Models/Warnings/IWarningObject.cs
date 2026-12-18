@@ -8,10 +8,13 @@ namespace commercetools.Sdk.Api.Models.Warnings
     [SubTypeDiscriminator("CannotChangeReservationExpiry", typeof(commercetools.Sdk.Api.Models.Warnings.CannotChangeReservationExpiryWarning))]
     [SubTypeDiscriminator("CannotCreateReservation", typeof(commercetools.Sdk.Api.Models.Warnings.CannotCreateReservationWarning))]
     [SubTypeDiscriminator("CannotUpdateReservation", typeof(commercetools.Sdk.Api.Models.Warnings.CannotUpdateReservationWarning))]
+    [SubTypeDiscriminator("CustomFieldsMisconfigured", typeof(commercetools.Sdk.Api.Models.Agents.AgentCustomFieldsMisconfiguredWarning))]
+    [SubTypeDiscriminator("CustomFieldsNotExtracted", typeof(commercetools.Sdk.Api.Models.Agents.AgentCustomFieldsNotExtractedWarning))]
     [SubTypeDiscriminator("FileNotProcessed", typeof(commercetools.Sdk.Api.Models.Agents.AgentFileNotProcessedWarning))]
     [SubTypeDiscriminator("ImageProcessingOngoing", typeof(commercetools.Sdk.Api.Models.Warnings.ImageProcessingOngoingWarning))]
     [SubTypeDiscriminator("ProductsNotAvailable", typeof(commercetools.Sdk.Api.Models.Agents.AgentProductsNotAvailableWarning))]
     [SubTypeDiscriminator("ProductsNotFound", typeof(commercetools.Sdk.Api.Models.Agents.AgentProductsNotFoundWarning))]
+    [SubTypeDiscriminator("RequiredCustomFieldsMissing", typeof(commercetools.Sdk.Api.Models.Agents.AgentRequiredCustomFieldsMissingWarning))]
     [SubTypeDiscriminator("StoreSettingOngoing", typeof(commercetools.Sdk.Api.Models.Warnings.StoreSettingOngoingWarning))]
     public partial interface IWarningObject
     {
@@ -37,6 +40,18 @@ namespace commercetools.Sdk.Api.Models.Warnings
             init?.Invoke(t);
             return t;
         }
+        static commercetools.Sdk.Api.Models.Agents.AgentCustomFieldsMisconfiguredWarning CustomFieldsMisconfigured(Action<commercetools.Sdk.Api.Models.Agents.AgentCustomFieldsMisconfiguredWarning> init = null)
+        {
+            var t = new commercetools.Sdk.Api.Models.Agents.AgentCustomFieldsMisconfiguredWarning();
+            init?.Invoke(t);
+            return t;
+        }
+        static commercetools.Sdk.Api.Models.Agents.AgentCustomFieldsNotExtractedWarning CustomFieldsNotExtracted(Action<commercetools.Sdk.Api.Models.Agents.AgentCustomFieldsNotExtractedWarning> init = null)
+        {
+            var t = new commercetools.Sdk.Api.Models.Agents.AgentCustomFieldsNotExtractedWarning();
+            init?.Invoke(t);
+            return t;
+        }
         static commercetools.Sdk.Api.Models.Agents.AgentFileNotProcessedWarning FileNotProcessed(Action<commercetools.Sdk.Api.Models.Agents.AgentFileNotProcessedWarning> init = null)
         {
             var t = new commercetools.Sdk.Api.Models.Agents.AgentFileNotProcessedWarning();
@@ -58,6 +73,12 @@ namespace commercetools.Sdk.Api.Models.Warnings
         static commercetools.Sdk.Api.Models.Agents.AgentProductsNotFoundWarning ProductsNotFound(Action<commercetools.Sdk.Api.Models.Agents.AgentProductsNotFoundWarning> init = null)
         {
             var t = new commercetools.Sdk.Api.Models.Agents.AgentProductsNotFoundWarning();
+            init?.Invoke(t);
+            return t;
+        }
+        static commercetools.Sdk.Api.Models.Agents.AgentRequiredCustomFieldsMissingWarning RequiredCustomFieldsMissing(Action<commercetools.Sdk.Api.Models.Agents.AgentRequiredCustomFieldsMissingWarning> init = null)
+        {
+            var t = new commercetools.Sdk.Api.Models.Agents.AgentRequiredCustomFieldsMissingWarning();
             init?.Invoke(t);
             return t;
         }
