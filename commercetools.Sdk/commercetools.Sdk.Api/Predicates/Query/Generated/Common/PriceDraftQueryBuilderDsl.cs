@@ -30,6 +30,12 @@ namespace commercetools.Sdk.Api.Predicates.Query.Common
                 PriceDraftQueryBuilderDsl.Of);
         }
 
+        public IComparisonPredicateBuilder<PriceDraftQueryBuilderDsl, string> TaxBasis()
+        {
+            return new ComparisonPredicateBuilder<PriceDraftQueryBuilderDsl, string>(BinaryQueryPredicate.Of().Left(new ConstantQueryPredicate("taxBasis")),
+            p => new CombinationQueryPredicate<PriceDraftQueryBuilderDsl>(p, PriceDraftQueryBuilderDsl.Of),
+            PredicateFormatter.Format);
+        }
         public IComparisonPredicateBuilder<PriceDraftQueryBuilderDsl, string> Country()
         {
             return new ComparisonPredicateBuilder<PriceDraftQueryBuilderDsl, string>(BinaryQueryPredicate.Of().Left(new ConstantQueryPredicate("country")),

@@ -17,6 +17,8 @@ namespace commercetools.Sdk.Api.Models.Common
 
         public ITypedMoney Value { get; set; }
 
+        public ITaxBasis TaxBasis { get; set; }
+
         public string Country { get; set; }
 
         public ICustomerGroupReference CustomerGroup { get; set; }

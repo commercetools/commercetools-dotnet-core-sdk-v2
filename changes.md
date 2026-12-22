@@ -27,6 +27,7 @@
 - added type `CategoryAddStoreWithDescendantsAction`
 - added type `CategoryRemoveStoreWithDescendantsAction`
 - added type `CategorySetStoresWithDescendantsAction`
+- added type `TaxBasis`
 - added type `LanguageNotConfiguredError`
 - added type `SearchFeatureNotEnabledError`
 - added type `TooManyRequestsError`
@@ -44,7 +45,9 @@
 - added type `McpServerSetStoreAction`
 - added type `McpServerSetSupplyChannelAction`
 - added type `RecurringOrderNowRequestedMessage`
+- added type `StandalonePriceTaxBasisSetMessage`
 - added type `RecurringOrderNowRequestedMessagePayload`
+- added type `StandalonePriceTaxBasisSetMessagePayload`
 - added type `ProductDiscountValueFixed`
 - added type `ProductDiscountValueFixedDraft`
 - added type `ProductDiscountSetCustomFieldAction`
@@ -60,6 +63,7 @@
 - added type `ProjectSetExternalIdpSettingsAction`
 - added type `RecurrencePolicySetMinDaysBetweenOrdersAction`
 - added type `RecurringOrderRequestOrderNowAction`
+- added type `StandalonePriceSetTaxBasisAction`
 - added type `ManagedTaxRateDraft`
 - added type `ManagedTaxRates`
 - added type `ManagedTaxRatesDraft`
@@ -98,6 +102,9 @@
 - added property `isPlatformClient` to type `ClientLogging`
 - added property `isPlatformClient` to type `CreatedBy`
 - added property `isPlatformClient` to type `LastModifiedBy`
+- added property `taxBasis` to type `Price`
+- added property `taxBasis` to type `PriceDraft`
+- added property `taxBasis` to type `ScopedPrice`
 - added property `oldBusinessUnit` to type `OrderBusinessUnitSetMessage`
 - added property `oldBusinessUnit` to type `OrderBusinessUnitSetMessagePayload`
 - added property `priceMode` to type `LineItemImportDraft`
@@ -114,6 +121,8 @@
 - added property `externalIdpSettings` to type `Project`
 - added property `minDaysBetweenOrders` to type `RecurrencePolicy`
 - added property `minDaysBetweenOrders` to type `RecurrencePolicyDraft`
+- added property `taxBasis` to type `StandalonePrice`
+- added property `taxBasis` to type `StandalonePriceDraft`
 - added property `classRates` to type `TaxCategory`
 - added property `managedRates` to type `TaxCategory`
 - added property `managedRates` to type `TaxCategoryDraft`

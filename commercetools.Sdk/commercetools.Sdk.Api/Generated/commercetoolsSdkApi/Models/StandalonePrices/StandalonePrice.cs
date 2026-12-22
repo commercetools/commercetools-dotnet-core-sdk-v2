@@ -30,6 +30,8 @@ namespace commercetools.Sdk.Api.Models.StandalonePrices
 
         public ITypedMoney Value { get; set; }
 
+        public ITaxBasis TaxBasis { get; set; }
+
         public string Country { get; set; }
 
         public ICustomerGroupReference CustomerGroup { get; set; }
