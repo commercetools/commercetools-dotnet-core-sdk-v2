@@ -12,5 +12,7 @@ namespace commercetools.Sdk.CheckoutApi.Models.PaymentIntents
 
         string MerchantReference { get; set; }
 
+        string RefundReason { get; set; }
+
     }
 }

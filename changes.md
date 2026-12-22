@@ -250,3 +250,10 @@
 - added type `CartInvalidStateError`
 </details>
 
+
+<details>
+<summary>Added Property(s)</summary>
+
+- added property `refundReason` to type `PaymentIntentRefundAction`
+</details>
+
