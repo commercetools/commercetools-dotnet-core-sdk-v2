@@ -49,9 +49,11 @@ namespace commercetools.Sdk.Api.Models.Products
     [SubTypeDiscriminator("setProductPriceCustomField", typeof(commercetools.Sdk.Api.Models.Products.ProductSetProductPriceCustomFieldAction))]
     [SubTypeDiscriminator("setProductPriceCustomType", typeof(commercetools.Sdk.Api.Models.Products.ProductSetProductPriceCustomTypeAction))]
     [SubTypeDiscriminator("setProductVariantKey", typeof(commercetools.Sdk.Api.Models.Products.ProductSetProductVariantKeyAction))]
+    [SubTypeDiscriminator("setProductVariantTaxClass", typeof(commercetools.Sdk.Api.Models.Products.ProductSetProductVariantTaxClassAction))]
     [SubTypeDiscriminator("setSearchKeywords", typeof(commercetools.Sdk.Api.Models.Products.ProductSetSearchKeywordsAction))]
     [SubTypeDiscriminator("setSku", typeof(commercetools.Sdk.Api.Models.Products.ProductSetSkuAction))]
     [SubTypeDiscriminator("setTaxCategory", typeof(commercetools.Sdk.Api.Models.Products.ProductSetTaxCategoryAction))]
+    [SubTypeDiscriminator("setTaxClass", typeof(commercetools.Sdk.Api.Models.Products.ProductSetTaxClassAction))]
     [SubTypeDiscriminator("transitionState", typeof(commercetools.Sdk.Api.Models.Products.ProductTransitionStateAction))]
     [SubTypeDiscriminator("unpublish", typeof(commercetools.Sdk.Api.Models.Products.ProductUnpublishAction))]
     public partial interface IProductUpdateAction
@@ -322,6 +324,12 @@ namespace commercetools.Sdk.Api.Models.Products
             init?.Invoke(t);
             return t;
         }
+        static commercetools.Sdk.Api.Models.Products.ProductSetProductVariantTaxClassAction SetProductVariantTaxClass(Action<commercetools.Sdk.Api.Models.Products.ProductSetProductVariantTaxClassAction> init = null)
+        {
+            var t = new commercetools.Sdk.Api.Models.Products.ProductSetProductVariantTaxClassAction();
+            init?.Invoke(t);
+            return t;
+        }
         static commercetools.Sdk.Api.Models.Products.ProductSetSearchKeywordsAction SetSearchKeywords(Action<commercetools.Sdk.Api.Models.Products.ProductSetSearchKeywordsAction> init = null)
         {
             var t = new commercetools.Sdk.Api.Models.Products.ProductSetSearchKeywordsAction();
@@ -337,6 +345,12 @@ namespace commercetools.Sdk.Api.Models.Products
         static commercetools.Sdk.Api.Models.Products.ProductSetTaxCategoryAction SetTaxCategory(Action<commercetools.Sdk.Api.Models.Products.ProductSetTaxCategoryAction> init = null)
         {
             var t = new commercetools.Sdk.Api.Models.Products.ProductSetTaxCategoryAction();
+            init?.Invoke(t);
+            return t;
+        }
+        static commercetools.Sdk.Api.Models.Products.ProductSetTaxClassAction SetTaxClass(Action<commercetools.Sdk.Api.Models.Products.ProductSetTaxClassAction> init = null)
+        {
+            var t = new commercetools.Sdk.Api.Models.Products.ProductSetTaxClassAction();
             init?.Invoke(t);
             return t;
         }

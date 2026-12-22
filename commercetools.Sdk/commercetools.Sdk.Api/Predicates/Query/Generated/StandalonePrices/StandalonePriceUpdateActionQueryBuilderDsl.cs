@@ -88,6 +88,12 @@ namespace commercetools.Sdk.Api.Predicates.Query.StandalonePrices
             return new CombinationQueryPredicate<StandalonePriceUpdateActionQueryBuilderDsl>(fn.Invoke(commercetools.Sdk.Api.Predicates.Query.StandalonePrices.StandalonePriceSetPriceTiersActionQueryBuilderDsl.Of()),
                 StandalonePriceUpdateActionQueryBuilderDsl.Of);
         }
+        public CombinationQueryPredicate<StandalonePriceUpdateActionQueryBuilderDsl> AsSetTaxBasis(
+            Func<commercetools.Sdk.Api.Predicates.Query.StandalonePrices.StandalonePriceSetTaxBasisActionQueryBuilderDsl, CombinationQueryPredicate<commercetools.Sdk.Api.Predicates.Query.StandalonePrices.StandalonePriceSetTaxBasisActionQueryBuilderDsl>> fn)
+        {
+            return new CombinationQueryPredicate<StandalonePriceUpdateActionQueryBuilderDsl>(fn.Invoke(commercetools.Sdk.Api.Predicates.Query.StandalonePrices.StandalonePriceSetTaxBasisActionQueryBuilderDsl.Of()),
+                StandalonePriceUpdateActionQueryBuilderDsl.Of);
+        }
         public CombinationQueryPredicate<StandalonePriceUpdateActionQueryBuilderDsl> AsSetValidFrom(
             Func<commercetools.Sdk.Api.Predicates.Query.StandalonePrices.StandalonePriceSetValidFromActionQueryBuilderDsl, CombinationQueryPredicate<commercetools.Sdk.Api.Predicates.Query.StandalonePrices.StandalonePriceSetValidFromActionQueryBuilderDsl>> fn)
         {

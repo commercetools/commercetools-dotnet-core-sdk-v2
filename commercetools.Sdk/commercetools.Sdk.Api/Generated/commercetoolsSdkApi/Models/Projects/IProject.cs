@@ -41,6 +41,8 @@ namespace commercetools.Sdk.Api.Models.Projects
 
         IExternalOAuth ExternalOAuth { get; set; }
 
+        IExternalIdpSettings ExternalIdpSettings { get; set; }
+
         ISearchIndexingConfiguration SearchIndexing { get; set; }
 
         IBusinessUnitConfiguration BusinessUnits { get; set; }

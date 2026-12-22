@@ -69,7 +69,19 @@ type Query {
   BETA: This feature can be subject to change and should be used carefully in production. https://docs.commercetools.com/api/contract#public-beta
   """
   mcpServerLimits: McpServerLimits!
-    productsSearch(query: SearchQueryInput, postFilter: SearchQueryInput, sort: [SearchSortingInput!], limit: Int, offset: Int, markMatchingVariants: Boolean, facets: [ProductSearchFacetExpressionInput!]): ProductPagedSearchResponse
+    productsSearch(
+    query: SearchQueryInput
+    postFilter: SearchQueryInput
+    sort: [SearchSortingInput!]
+    limit: Int
+    offset: Int
+    markMatchingVariants: Boolean
+    facets: [ProductSearchFacetExpressionInput!]
+    """
+    Search text entered by a shopper, matched using the selected search mode (`ProductSearchUserQueryMode`). The `semantic` and `hybrid` modes require the [AI Product Search Add-On](https://docs.commercetools.com/api/graphql/product-search#ai-product-search-add-on). The `lexical` mode works on every Project by default. You can combine `userQuery` with `query`, `postFilter`, `facets`, `sort`, and pagination. If `sort` is not set, the results are sorted by `userQuery` relevance.
+    """
+    userQuery: ProductSearchUserQueryValueInput
+  ): ProductPagedSearchResponse
     """
   This field can only be used with an access token created with the password flow or with an anonymous session.
   
@@ -4166,6 +4178,24 @@ type ClassificationShippingRateInputDraftOutput implements ShippingRateInputDraf
     type: String!
 }
 
+type ClientSecretBasic implements IdpClientCredentials {
+    clientId: String!
+    """
+  Masked
+  """
+  clientSecret: String!
+    tokenEndpointAuthMethod: String!
+}
+
+type ClientSecretPost implements IdpClientCredentials {
+    clientId: String!
+    """
+  Masked
+  """
+  clientSecret: String!
+    tokenEndpointAuthMethod: String!
+}
+
 type CloudEventsSubscriptionsFormat implements NotificationFormat {
     type: String!
     cloudEventsVersion: String!
@@ -5226,6 +5256,12 @@ type ExtensionQueryResult {
 
 type ExternalDiscountValue implements ProductDiscountValue {
     type: String!
+}
+
+type ExternalIdpSettings {
+    discoveryUrl: String!
+    allowedAudiences: [String!]!
+    clientAuthentication: IdpClientCredentials
 }
 
 type ExternalLineItemTotalPrice {
@@ -7498,6 +7534,10 @@ type ProductOfSelectionQueryResult {
 type ProductPrice {
     id: String
     value: BaseMoney!
+    """
+  Whether `value` includes tax. Overrides `includedInPrice` of the TaxRate; if not set, the TaxRate decides.
+  """
+  taxBasis: TaxBasis
     key: String
     country: Country
     customerGroup: CustomerGroup
@@ -7619,6 +7659,7 @@ type ProductPriceRemoved implements MessagePayload {
 type ProductPriceSearch {
     id: String
     value: BaseMoney!
+    taxBasis: TaxBasis
     key: String
     country: Country
     customerGroup: CustomerGroup
@@ -8666,16 +8707,17 @@ type ProjectProjection {
     name: String!
     languages: [Locale!]!
     trialUntil: YearMonth
-    carts: CartsConfiguration!
-    shoppingLists: ShoppingListsConfiguration!
     version: Long!
-    externalOAuth: ExternalOAuth
-    searchIndexing: SearchIndexingConfiguration
-    messages: MessagesConfiguration!
     countries: [Country!]!
     currencies: [Currency!]!
-    shippingRateInputType: ShippingRateInputType
     createdAt: DateTime!
+    messages: MessagesConfiguration!
+    carts: CartsConfiguration!
+    shoppingLists: ShoppingListsConfiguration!
+    shippingRateInputType: ShippingRateInputType
+    externalOAuth: ExternalOAuth
+    externalIdpSettings: ExternalIdpSettings
+    searchIndexing: SearchIndexingConfiguration
     discounts: DiscountsConfiguration!
     """
   BETA: This feature can be subject to change and should be used carefully in production. https://docs.commercetools.com/api/contract#public-beta
@@ -9453,6 +9495,7 @@ type ScopedPrice {
     id: String!
     value: BaseMoney!
     currentValue: BaseMoney!
+    taxBasis: TaxBasis
     country: String
     customerGroupRef: Reference
     customerGroup: CustomerGroup
@@ -10494,6 +10537,10 @@ type StandalonePrice implements Versioned {
   """
   value: BaseMoney!
     """
+  Whether `value` includes tax. Overrides `includedInPrice` of the TaxRate; if not set, the TaxRate decides.
+  """
+  taxBasis: TaxBasis
+    """
   Country for which this Price is valid.
   """
   country: Country
@@ -10592,6 +10639,12 @@ type StandalonePriceStagedChangesApplied implements MessagePayload {
 
 type StandalonePriceStagedChangesRemoved implements MessagePayload {
     stagedChanges: StagedStandalonePrice
+    type: String!
+}
+
+type StandalonePriceTaxBasisSet implements MessagePayload {
+    taxBasis: TaxBasis
+    oldTaxBasis: TaxBasis
     type: String!
 }
 
@@ -11767,6 +11820,11 @@ interface ShippingRateInputDraftOutput {
     type: String!
 }
 
+interface IdpClientCredentials {
+    tokenEndpointAuthMethod: String!
+    clientId: String!
+}
+
 interface NotificationFormat {
     type: String!
 }
@@ -12155,6 +12213,20 @@ enum SearchFieldType {
   Field type for set of reference values.
   """
   set_reference
+}
+enum ProductSearchUserQueryMode {
+  """
+  Keyword search across the Product fields configured for the Project. By default, these are the Product `key`, `name`, `description`, `searchKeywords`, and `slug`, and the SKU and key of each Product Variant. A SKU or key matches exactly, and the match ignores case. The more words the search text contains, the higher the chance that the request returns no Products.
+  """
+  lexical
+  """
+  Matches the meaning of the search text against a representation of each Product. Returns Products whose text does not contain the search terms if their meaning is similar. Only available if the [AI Product Search Add-On](https://docs.commercetools.com/api/graphql/product-search#ai-product-search-add-on) is enabled.
+  """
+  semantic
+  """
+  Combines `lexical` and `semantic` matching into one ranking. Recommended for a storefront search bar or a chatbot. To look up a Product by a SKU alone, `lexical` is more precise. Only available if the [AI Product Search Add-On](https://docs.commercetools.com/api/graphql/product-search#ai-product-search-add-on) is enabled. If `sort` is set, the API retrieves Products based on the specified query criteria and then orders the result by the provided sort criteria.
+  """
+  hybrid
 }
 enum SearchMatchType {
   """
@@ -12645,6 +12717,16 @@ enum ProductSelectionMode {
   """
   IndividualExclusion
 }
+enum TaxBasis {
+  """
+  The amount includes tax.
+  """
+  Gross
+  """
+  The amount excludes tax.
+  """
+  Net
+}
 enum ReturnShipmentState {
   Advised
   BackInStock
@@ -12700,6 +12782,10 @@ enum TaxRoundingTarget {
   Has no effect when the rate is not included in the price.
   """
   Tax
+}
+enum IdpTokenEndpointAuthMethod {
+  client_secret_basic
+  client_secret_post
 }
 enum IntervalUnit {
   Days
@@ -13119,6 +13205,24 @@ input ProductSearchFacetStatsExpressionInput {
     filter: SearchQueryInput
     field: String!
     fieldType: SearchFieldType
+}
+
+"""
+Search text entered by a shopper and the search mode that the API applies to it. For more information, see [AI Product Search Add-On](https://docs.commercetools.com/api/graphql/product-search#ai-product-search-add-on).
+"""
+input ProductSearchUserQueryValueInput {
+    """
+  Search text as entered by the shopper, for example, `warm parka for skiing`.
+  """
+  value: String!
+    """
+  Locale of the search text. The API uses it to select the localized Product fields to match against. Use a Locale that is configured on the Project and used in your localized Product data, for example, `en-US`. The field is mandatory and has no default. A Locale that isn't configured on the Project returns a `LanguageNotConfigured` error.
+  """
+  language: String!
+    """
+  Search mode that the API applies to `value`. If not set, the API uses `lexical`.
+  """
+  mode: ProductSearchUserQueryMode
 }
 
 input SearchAnyValueExpressionInput {
@@ -15117,6 +15221,7 @@ input CreateStandalonePrice {
     key: String
     sku: String!
     value: BaseMoneyInput!
+    taxBasis: TaxBasis
     staged: StagedPriceDraft
     country: Country
     customerGroup: ResourceIdentifierInput
@@ -15640,6 +15745,12 @@ input ExternalDiscountValueInput {
     dummy: String
 }
 
+input ExternalIdpSettingsDraft {
+    discoveryUrl: String!
+    allowedAudiences: [String!]
+    clientAuthentication: IdpClientCredentialsDraft
+}
+
 input ExternalLineItemTotalPriceDraft {
     price: BaseMoneyInput!
     totalPrice: MoneyInput!
@@ -15768,6 +15879,12 @@ input HttpDestinationAuthenticationInput {
 input HttpDestinationInput {
     url: String!
     authentication: HttpDestinationAuthenticationInput
+}
+
+input IdpClientCredentialsDraft {
+    tokenEndpointAuthMethod: IdpTokenEndpointAuthMethod!
+    clientId: String!
+    clientSecret: String!
 }
 
 input ImageInput {
@@ -16739,6 +16856,7 @@ input ProductLevelAttributeInput {
 
 input ProductPriceDataInput {
     value: BaseMoneyInput!
+    taxBasis: TaxBasis
     key: String
     country: Country
     customerGroup: ReferenceInput
@@ -16964,6 +17082,7 @@ input ProjectSettingsUpdateAction {
     changeTaxRoundingMode: ChangeProjectSettingsTaxRoundingMode
     changeTotalPriceDiscountDoesNotReduceExternalTax: ChangeProjectSettingsTotalPriceDiscountDoesNotReduceExternalTax
     setDiscountsConfiguration: SetProjectSettingsDiscountsConfiguration
+    setExternalIdpSettings: SetProjectSettingsExternalIdpSettings
     setExternalOAuth: SetProjectSettingsExternalOAuth
     setShippingRateInputType: SetProjectSettingsShippingRateInputType
     """
@@ -19359,6 +19478,10 @@ input SetProjectSettingsDiscountsConfiguration {
     discountsConfiguration: DiscountsConfigurationInput!
 }
 
+input SetProjectSettingsExternalIdpSettings {
+    externalIdpSettings: ExternalIdpSettingsDraft
+}
+
 input SetProjectSettingsExternalOAuth {
     externalOAuth: ExternalOAuthDraft
 }
@@ -20076,6 +20199,10 @@ input SetStandalonePriceKey {
     key: String
 }
 
+input SetStandalonePriceTaxBasis {
+    taxBasis: TaxBasis
+}
+
 input SetStandalonePriceTiers {
     tiers: [ProductPriceTierInput!]!
 }
@@ -20635,6 +20762,7 @@ input StandalonePriceUpdateAction {
     changeActive: ChangeStandalonePriceActive
     changeValue: ChangeStandalonePriceValue
     setKey: SetStandalonePriceKey
+    setTaxBasis: SetStandalonePriceTaxBasis
     setDiscountedPrice: SetStandalonePriceDiscountedPrice
     setCustomField: SetStandalonePriceCustomFields
     setCustomType: CustomFieldsDraft

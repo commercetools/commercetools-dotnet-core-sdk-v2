@@ -82,6 +82,32 @@ namespace commercetools.Sdk.Api.Predicates.Query.TaxCategories
             return new CollectionPredicateBuilder<TaxCategoryQueryBuilderDsl>(BinaryQueryPredicate.Of().Left(new ConstantQueryPredicate("rates")),
                     p => new CombinationQueryPredicate<TaxCategoryQueryBuilderDsl>(p, TaxCategoryQueryBuilderDsl.Of));
         }
+        public CombinationQueryPredicate<TaxCategoryQueryBuilderDsl> ClassRates(
+            Func<commercetools.Sdk.Api.Predicates.Query.TaxCategories.TaxClassRatesQueryBuilderDsl, CombinationQueryPredicate<commercetools.Sdk.Api.Predicates.Query.TaxCategories.TaxClassRatesQueryBuilderDsl>> fn)
+        {
+            return new CombinationQueryPredicate<TaxCategoryQueryBuilderDsl>(ContainerQueryPredicate.Of()
+                .Parent(ConstantQueryPredicate.Of().Constant("classRates"))
+                .Inner(fn.Invoke(commercetools.Sdk.Api.Predicates.Query.TaxCategories.TaxClassRatesQueryBuilderDsl.Of())),
+                TaxCategoryQueryBuilderDsl.Of);
+        }
+        public ICollectionPredicateBuilder<TaxCategoryQueryBuilderDsl> ClassRates()
+        {
+            return new CollectionPredicateBuilder<TaxCategoryQueryBuilderDsl>(BinaryQueryPredicate.Of().Left(new ConstantQueryPredicate("classRates")),
+                    p => new CombinationQueryPredicate<TaxCategoryQueryBuilderDsl>(p, TaxCategoryQueryBuilderDsl.Of));
+        }
+        public CombinationQueryPredicate<TaxCategoryQueryBuilderDsl> ManagedRates(
+            Func<commercetools.Sdk.Api.Predicates.Query.TaxCategories.ManagedTaxRatesQueryBuilderDsl, CombinationQueryPredicate<commercetools.Sdk.Api.Predicates.Query.TaxCategories.ManagedTaxRatesQueryBuilderDsl>> fn)
+        {
+            return new CombinationQueryPredicate<TaxCategoryQueryBuilderDsl>(ContainerQueryPredicate.Of()
+                .Parent(ConstantQueryPredicate.Of().Constant("managedRates"))
+                .Inner(fn.Invoke(commercetools.Sdk.Api.Predicates.Query.TaxCategories.ManagedTaxRatesQueryBuilderDsl.Of())),
+                TaxCategoryQueryBuilderDsl.Of);
+        }
+        public ICollectionPredicateBuilder<TaxCategoryQueryBuilderDsl> ManagedRates()
+        {
+            return new CollectionPredicateBuilder<TaxCategoryQueryBuilderDsl>(BinaryQueryPredicate.Of().Left(new ConstantQueryPredicate("managedRates")),
+                    p => new CombinationQueryPredicate<TaxCategoryQueryBuilderDsl>(p, TaxCategoryQueryBuilderDsl.Of));
+        }
         public IComparisonPredicateBuilder<TaxCategoryQueryBuilderDsl, string> Key()
         {
             return new ComparisonPredicateBuilder<TaxCategoryQueryBuilderDsl, string>(BinaryQueryPredicate.Of().Left(new ConstantQueryPredicate("key")),

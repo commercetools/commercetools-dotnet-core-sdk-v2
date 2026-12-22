@@ -154,6 +154,12 @@ namespace commercetools.Sdk.Api.Predicates.Query.Variants
             return new CombinationQueryPredicate<VariantUpdateActionQueryBuilderDsl>(fn.Invoke(commercetools.Sdk.Api.Predicates.Query.Variants.VariantSetSkuActionQueryBuilderDsl.Of()),
                 VariantUpdateActionQueryBuilderDsl.Of);
         }
+        public CombinationQueryPredicate<VariantUpdateActionQueryBuilderDsl> AsSetTaxClass(
+            Func<commercetools.Sdk.Api.Predicates.Query.Variants.VariantSetTaxClassActionQueryBuilderDsl, CombinationQueryPredicate<commercetools.Sdk.Api.Predicates.Query.Variants.VariantSetTaxClassActionQueryBuilderDsl>> fn)
+        {
+            return new CombinationQueryPredicate<VariantUpdateActionQueryBuilderDsl>(fn.Invoke(commercetools.Sdk.Api.Predicates.Query.Variants.VariantSetTaxClassActionQueryBuilderDsl.Of()),
+                VariantUpdateActionQueryBuilderDsl.Of);
+        }
         public CombinationQueryPredicate<VariantUpdateActionQueryBuilderDsl> AsUnpublish(
             Func<commercetools.Sdk.Api.Predicates.Query.Variants.VariantUnpublishActionQueryBuilderDsl, CombinationQueryPredicate<commercetools.Sdk.Api.Predicates.Query.Variants.VariantUnpublishActionQueryBuilderDsl>> fn)
         {
