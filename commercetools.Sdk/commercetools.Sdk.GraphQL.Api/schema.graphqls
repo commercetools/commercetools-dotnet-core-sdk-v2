@@ -2488,6 +2488,10 @@ type Product implements Versioned & ReviewTarget & ReferenceExpandable {
     state: State
     priceMode: PriceMode
     taxCategoryRef: Reference
+    """
+  The tax class of the product within its tax category.
+  """
+  taxClass: String
     taxCategory: TaxCategory
     reviewRatingStatistics: ReviewRatingStatistics
     productSelectionRefs(where: String, sort: [String!], limit: Int, offset: Int): SelectionOfProductQueryResult!
@@ -6160,6 +6164,11 @@ type Location {
     state: String
 }
 
+type ManagedTaxRates {
+    key: String!
+    rates: [TaxRate!]!
+}
+
 type Me implements MeQueryInterface & CartQueryInterface & ActiveCartInterface & OrderQueryInterface & ShoppingListQueryInterface {
     """
   BETA: This feature can be subject to change and should be used carefully in production. https://docs.commercetools.com/api/contract#public-beta
@@ -8524,6 +8533,10 @@ type ProductVariant {
     id: Int!
     key: String
     sku: String
+    """
+  Overrides the tax class of the product for this variant. If empty, the product's applies.
+  """
+  taxClass: String
     prices: [ProductPrice!]
     """
   Returns a single price based on the price selection rules.
@@ -11014,6 +11027,8 @@ type TaxCategory implements Versioned & ReferenceExpandable {
     description: String
     rates: [TaxRate!]!
     key: String
+    classRates: [TaxClassRates!]!
+    managedRates: [ManagedTaxRates!]!
     id: String!
     version: Long!
     createdAt: DateTime!
@@ -11037,6 +11052,17 @@ type TaxCategoryQueryResult {
     total: Long!
     exists: Boolean!
     results: [TaxCategory!]!
+}
+
+type TaxClassRate {
+    country: Country!
+    state: String
+    managedRate: String!
+}
+
+type TaxClassRates {
+    taxClass: String!
+    rates: [TaxClassRate!]!
 }
 
 """
@@ -11360,6 +11386,10 @@ type VariantCreated implements MessagePayload {
 
 type VariantData {
     sku: String
+    """
+  Overrides the tax class of the product for this variant. If empty, the product's applies.
+  """
+  taxClass: String
     images: [Image!]!
     """
   This field contains raw attributes data
@@ -16086,6 +16116,20 @@ input LockCart {
     dummy: String
 }
 
+input ManagedTaxRateDraft {
+    name: String!
+    amount: Float
+    country: Country!
+    state: String
+    subRates: [SubRateDraft!] = []
+    taxRoundingTarget: TaxRoundingTarget = Net
+}
+
+input ManagedTaxRatesDraft {
+    key: String!
+    rates: [ManagedTaxRateDraft!]!
+}
+
 input MergeCartDraft {
     anonymousCart: ResourceIdentifierInput
     mergeMode: CartMergeMode = MergeWithExistingCustomerCart
@@ -16816,6 +16860,7 @@ input ProductDraft {
     attributes: [ProductAttributeInput!] = []
     variants: [ProductVariantInput!] = []
     taxCategory: ResourceIdentifierInput
+    taxClass: String
     state: ResourceIdentifierInput
     priceMode: PriceMode
     searchKeywords: [SearchKeywordInput!]
@@ -17049,6 +17094,7 @@ input ProductVariantInput {
     images: [ImageInput!] = []
     attributes: [ProductAttributeInput!] = []
     assets: [AssetDraftInput!] = []
+    taxClass: String
 }
 
 input ProductVariantSelectionDraft {
@@ -20890,8 +20936,23 @@ input TargetReferenceInput {
     key: String
 }
 
+input TaxCategoryAddManagedTaxRate {
+    key: String!
+    rate: ManagedTaxRateDraft!
+}
+
+input TaxCategoryAddTaxClass {
+    taxClass: String!
+    rates: [TaxClassRateDraft!] = []
+}
+
 input TaxCategoryAddTaxRate {
     taxRate: TaxRateDraft!
+}
+
+input TaxCategoryChangeManagedTaxRate {
+    key: String!
+    rate: ManagedTaxRateDraft!
 }
 
 input TaxCategoryChangeName {
@@ -20903,6 +20964,24 @@ input TaxCategoryDraft {
     description: String
     rates: [TaxRateDraft!]
     key: String
+    managedRates: [ManagedTaxRatesDraft!]
+    classRates: [TaxClassRatesDraft!]
+}
+
+input TaxCategoryRemoveManagedTaxRate {
+    key: String!
+    country: Country!
+    state: String
+}
+
+input TaxCategoryRemoveTaxClass {
+    taxClass: String!
+}
+
+input TaxCategoryRemoveTaxClassRate {
+    taxClass: String!
+    country: Country!
+    state: String
 }
 
 input TaxCategoryRemoveTaxRate {
@@ -20920,6 +20999,13 @@ input TaxCategorySetDescription {
     description: String
 }
 
+input TaxCategorySetTaxClassRate {
+    taxClass: String!
+    country: Country!
+    state: String
+    managedRate: String!
+}
+
 input TaxCategoryUpdateAction {
     changeName: TaxCategoryChangeName
     setDescription: TaxCategorySetDescription
@@ -20927,6 +21013,24 @@ input TaxCategoryUpdateAction {
     replaceTaxRate: TaxCategoryReplaceTaxRate
     removeTaxRate: TaxCategoryRemoveTaxRate
     setKey: SetTaxCategoryKey
+    addManagedTaxRate: TaxCategoryAddManagedTaxRate
+    changeManagedTaxRate: TaxCategoryChangeManagedTaxRate
+    removeManagedTaxRate: TaxCategoryRemoveManagedTaxRate
+    addTaxClass: TaxCategoryAddTaxClass
+    removeTaxClass: TaxCategoryRemoveTaxClass
+    setTaxClassRate: TaxCategorySetTaxClassRate
+    removeTaxClassRate: TaxCategoryRemoveTaxClassRate
+}
+
+input TaxClassRateDraft {
+    country: Country!
+    state: String
+    managedRate: String!
+}
+
+input TaxClassRatesDraft {
+    taxClass: String!
+    rates: [TaxClassRateDraft!] = []
 }
 
 input TaxPortionDraft {
@@ -21186,6 +21290,7 @@ input VariantDraft {
     assets: [AssetDraftInput!] = []
     images: [ImageInput!] = []
     publish: Boolean = false
+    taxClass: String
 }
 
 input VariantUpdateAction {
