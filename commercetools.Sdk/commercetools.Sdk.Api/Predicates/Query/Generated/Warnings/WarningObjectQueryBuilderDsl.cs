@@ -28,6 +28,18 @@ namespace commercetools.Sdk.Api.Predicates.Query.Warnings
             PredicateFormatter.Format);
         }
 
+        public CombinationQueryPredicate<WarningObjectQueryBuilderDsl> AsCustomFieldsMisconfigured(
+            Func<commercetools.Sdk.Api.Predicates.Query.Agents.AgentCustomFieldsMisconfiguredWarningQueryBuilderDsl, CombinationQueryPredicate<commercetools.Sdk.Api.Predicates.Query.Agents.AgentCustomFieldsMisconfiguredWarningQueryBuilderDsl>> fn)
+        {
+            return new CombinationQueryPredicate<WarningObjectQueryBuilderDsl>(fn.Invoke(commercetools.Sdk.Api.Predicates.Query.Agents.AgentCustomFieldsMisconfiguredWarningQueryBuilderDsl.Of()),
+                WarningObjectQueryBuilderDsl.Of);
+        }
+        public CombinationQueryPredicate<WarningObjectQueryBuilderDsl> AsCustomFieldsNotExtracted(
+            Func<commercetools.Sdk.Api.Predicates.Query.Agents.AgentCustomFieldsNotExtractedWarningQueryBuilderDsl, CombinationQueryPredicate<commercetools.Sdk.Api.Predicates.Query.Agents.AgentCustomFieldsNotExtractedWarningQueryBuilderDsl>> fn)
+        {
+            return new CombinationQueryPredicate<WarningObjectQueryBuilderDsl>(fn.Invoke(commercetools.Sdk.Api.Predicates.Query.Agents.AgentCustomFieldsNotExtractedWarningQueryBuilderDsl.Of()),
+                WarningObjectQueryBuilderDsl.Of);
+        }
         public CombinationQueryPredicate<WarningObjectQueryBuilderDsl> AsFileNotProcessed(
             Func<commercetools.Sdk.Api.Predicates.Query.Agents.AgentFileNotProcessedWarningQueryBuilderDsl, CombinationQueryPredicate<commercetools.Sdk.Api.Predicates.Query.Agents.AgentFileNotProcessedWarningQueryBuilderDsl>> fn)
         {
@@ -44,6 +56,12 @@ namespace commercetools.Sdk.Api.Predicates.Query.Warnings
             Func<commercetools.Sdk.Api.Predicates.Query.Agents.AgentProductsNotFoundWarningQueryBuilderDsl, CombinationQueryPredicate<commercetools.Sdk.Api.Predicates.Query.Agents.AgentProductsNotFoundWarningQueryBuilderDsl>> fn)
         {
             return new CombinationQueryPredicate<WarningObjectQueryBuilderDsl>(fn.Invoke(commercetools.Sdk.Api.Predicates.Query.Agents.AgentProductsNotFoundWarningQueryBuilderDsl.Of()),
+                WarningObjectQueryBuilderDsl.Of);
+        }
+        public CombinationQueryPredicate<WarningObjectQueryBuilderDsl> AsRequiredCustomFieldsMissing(
+            Func<commercetools.Sdk.Api.Predicates.Query.Agents.AgentRequiredCustomFieldsMissingWarningQueryBuilderDsl, CombinationQueryPredicate<commercetools.Sdk.Api.Predicates.Query.Agents.AgentRequiredCustomFieldsMissingWarningQueryBuilderDsl>> fn)
+        {
+            return new CombinationQueryPredicate<WarningObjectQueryBuilderDsl>(fn.Invoke(commercetools.Sdk.Api.Predicates.Query.Agents.AgentRequiredCustomFieldsMissingWarningQueryBuilderDsl.Of()),
                 WarningObjectQueryBuilderDsl.Of);
         }
         public CombinationQueryPredicate<WarningObjectQueryBuilderDsl> AsCannotChangeReservationExpiry(

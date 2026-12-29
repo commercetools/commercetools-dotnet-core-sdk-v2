@@ -108,6 +108,15 @@ namespace commercetools.Sdk.Api.Predicates.Query.Projects
                 ProjectQueryBuilderDsl.Of);
         }
 
+        public CombinationQueryPredicate<ProjectQueryBuilderDsl> ExternalIdpSettings(
+            Func<commercetools.Sdk.Api.Predicates.Query.Projects.ExternalIdpSettingsQueryBuilderDsl, CombinationQueryPredicate<commercetools.Sdk.Api.Predicates.Query.Projects.ExternalIdpSettingsQueryBuilderDsl>> fn)
+        {
+            return new CombinationQueryPredicate<ProjectQueryBuilderDsl>(ContainerQueryPredicate.Of()
+                .Parent(ConstantQueryPredicate.Of().Constant("externalIdpSettings"))
+                .Inner(fn.Invoke(commercetools.Sdk.Api.Predicates.Query.Projects.ExternalIdpSettingsQueryBuilderDsl.Of())),
+                ProjectQueryBuilderDsl.Of);
+        }
+
         public CombinationQueryPredicate<ProjectQueryBuilderDsl> SearchIndexing(
             Func<commercetools.Sdk.Api.Predicates.Query.Projects.SearchIndexingConfigurationQueryBuilderDsl, CombinationQueryPredicate<commercetools.Sdk.Api.Predicates.Query.Projects.SearchIndexingConfigurationQueryBuilderDsl>> fn)
         {

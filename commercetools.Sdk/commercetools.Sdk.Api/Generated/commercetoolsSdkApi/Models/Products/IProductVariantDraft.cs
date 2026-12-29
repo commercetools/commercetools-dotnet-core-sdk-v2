@@ -20,6 +20,8 @@ namespace commercetools.Sdk.Api.Models.Products
 
         IEnumerable<IAttribute> AttributesEnumerable { set => Attributes = value.ToList(); }
 
+        string TaxClass { get; set; }
+
         IList<IImage> Images { get; set; }
 
         IEnumerable<IImage> ImagesEnumerable { set => Images = value.ToList(); }

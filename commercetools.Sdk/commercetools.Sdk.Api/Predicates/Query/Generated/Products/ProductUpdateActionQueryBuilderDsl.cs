@@ -286,6 +286,12 @@ namespace commercetools.Sdk.Api.Predicates.Query.Products
             return new CombinationQueryPredicate<ProductUpdateActionQueryBuilderDsl>(fn.Invoke(commercetools.Sdk.Api.Predicates.Query.Products.ProductSetProductVariantKeyActionQueryBuilderDsl.Of()),
                 ProductUpdateActionQueryBuilderDsl.Of);
         }
+        public CombinationQueryPredicate<ProductUpdateActionQueryBuilderDsl> AsSetProductVariantTaxClass(
+            Func<commercetools.Sdk.Api.Predicates.Query.Products.ProductSetProductVariantTaxClassActionQueryBuilderDsl, CombinationQueryPredicate<commercetools.Sdk.Api.Predicates.Query.Products.ProductSetProductVariantTaxClassActionQueryBuilderDsl>> fn)
+        {
+            return new CombinationQueryPredicate<ProductUpdateActionQueryBuilderDsl>(fn.Invoke(commercetools.Sdk.Api.Predicates.Query.Products.ProductSetProductVariantTaxClassActionQueryBuilderDsl.Of()),
+                ProductUpdateActionQueryBuilderDsl.Of);
+        }
         public CombinationQueryPredicate<ProductUpdateActionQueryBuilderDsl> AsSetSearchKeywords(
             Func<commercetools.Sdk.Api.Predicates.Query.Products.ProductSetSearchKeywordsActionQueryBuilderDsl, CombinationQueryPredicate<commercetools.Sdk.Api.Predicates.Query.Products.ProductSetSearchKeywordsActionQueryBuilderDsl>> fn)
         {
@@ -302,6 +308,12 @@ namespace commercetools.Sdk.Api.Predicates.Query.Products
             Func<commercetools.Sdk.Api.Predicates.Query.Products.ProductSetTaxCategoryActionQueryBuilderDsl, CombinationQueryPredicate<commercetools.Sdk.Api.Predicates.Query.Products.ProductSetTaxCategoryActionQueryBuilderDsl>> fn)
         {
             return new CombinationQueryPredicate<ProductUpdateActionQueryBuilderDsl>(fn.Invoke(commercetools.Sdk.Api.Predicates.Query.Products.ProductSetTaxCategoryActionQueryBuilderDsl.Of()),
+                ProductUpdateActionQueryBuilderDsl.Of);
+        }
+        public CombinationQueryPredicate<ProductUpdateActionQueryBuilderDsl> AsSetTaxClass(
+            Func<commercetools.Sdk.Api.Predicates.Query.Products.ProductSetTaxClassActionQueryBuilderDsl, CombinationQueryPredicate<commercetools.Sdk.Api.Predicates.Query.Products.ProductSetTaxClassActionQueryBuilderDsl>> fn)
+        {
+            return new CombinationQueryPredicate<ProductUpdateActionQueryBuilderDsl>(fn.Invoke(commercetools.Sdk.Api.Predicates.Query.Products.ProductSetTaxClassActionQueryBuilderDsl.Of()),
                 ProductUpdateActionQueryBuilderDsl.Of);
         }
         public CombinationQueryPredicate<ProductUpdateActionQueryBuilderDsl> AsTransitionState(

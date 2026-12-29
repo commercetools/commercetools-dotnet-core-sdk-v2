@@ -21,6 +21,7 @@ namespace commercetools.Sdk.Api.Models.Projects
     [SubTypeDiscriminator("changeShoppingListsConfiguration", typeof(commercetools.Sdk.Api.Models.Projects.ProjectChangeShoppingListsConfigurationAction))]
     [SubTypeDiscriminator("changeTaxRoundingMode", typeof(commercetools.Sdk.Api.Models.Projects.ProjectChangeTaxRoundingModeAction))]
     [SubTypeDiscriminator("setDiscountsConfiguration", typeof(commercetools.Sdk.Api.Models.Projects.ProjectSetDiscountsConfigurationAction))]
+    [SubTypeDiscriminator("setExternalIdpSettings", typeof(commercetools.Sdk.Api.Models.Projects.ProjectSetExternalIdpSettingsAction))]
     [SubTypeDiscriminator("setExternalOAuth", typeof(commercetools.Sdk.Api.Models.Projects.ProjectSetExternalOAuthAction))]
     [SubTypeDiscriminator("setMyBusinessUnitAssociateRoleOnCreation", typeof(commercetools.Sdk.Api.Models.Projects.ProjectSetBusinessUnitAssociateRoleOnCreationAction))]
     [SubTypeDiscriminator("setProductCatalogModel", typeof(commercetools.Sdk.Api.Models.Projects.ProjectSetProductCatalogModelAction))]
@@ -124,6 +125,12 @@ namespace commercetools.Sdk.Api.Models.Projects
         static commercetools.Sdk.Api.Models.Projects.ProjectSetDiscountsConfigurationAction SetDiscountsConfiguration(Action<commercetools.Sdk.Api.Models.Projects.ProjectSetDiscountsConfigurationAction> init = null)
         {
             var t = new commercetools.Sdk.Api.Models.Projects.ProjectSetDiscountsConfigurationAction();
+            init?.Invoke(t);
+            return t;
+        }
+        static commercetools.Sdk.Api.Models.Projects.ProjectSetExternalIdpSettingsAction SetExternalIdpSettings(Action<commercetools.Sdk.Api.Models.Projects.ProjectSetExternalIdpSettingsAction> init = null)
+        {
+            var t = new commercetools.Sdk.Api.Models.Projects.ProjectSetExternalIdpSettingsAction();
             init?.Invoke(t);
             return t;
         }

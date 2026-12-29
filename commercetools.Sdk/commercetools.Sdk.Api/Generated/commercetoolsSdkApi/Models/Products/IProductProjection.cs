@@ -58,6 +58,8 @@ namespace commercetools.Sdk.Api.Models.Products
 
         ITaxCategoryReference TaxCategory { get; set; }
 
+        string TaxClass { get; set; }
+
         IStateReference State { get; set; }
 
         IReviewRatingStatistics ReviewRatingStatistics { get; set; }

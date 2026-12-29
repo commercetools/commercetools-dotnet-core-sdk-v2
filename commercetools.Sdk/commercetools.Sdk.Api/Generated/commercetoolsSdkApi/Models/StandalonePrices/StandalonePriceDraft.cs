@@ -18,6 +18,8 @@ namespace commercetools.Sdk.Api.Models.StandalonePrices
 
         public IMoney Value { get; set; }
 
+        public ITaxBasis TaxBasis { get; set; }
+
         public string Country { get; set; }
 
         public ICustomerGroupResourceIdentifier CustomerGroup { get; set; }

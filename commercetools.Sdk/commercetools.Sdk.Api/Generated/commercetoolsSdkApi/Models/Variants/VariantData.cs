@@ -10,6 +10,8 @@ namespace commercetools.Sdk.Api.Models.Variants
     {
         public string Sku { get; set; }
 
+        public string TaxClass { get; set; }
+
         public IList<IImage> Images { get; set; }
 
         public IEnumerable<IImage> ImagesEnumerable { set => Images = value.ToList(); }

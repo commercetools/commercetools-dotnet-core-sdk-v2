@@ -52,10 +52,34 @@ namespace commercetools.Sdk.Api.Predicates.Query.McpServers
             return new CombinationQueryPredicate<McpServerUpdateActionQueryBuilderDsl>(fn.Invoke(commercetools.Sdk.Api.Predicates.Query.McpServers.McpServerSetAuthenticationModeActionQueryBuilderDsl.Of()),
                 McpServerUpdateActionQueryBuilderDsl.Of);
         }
+        public CombinationQueryPredicate<McpServerUpdateActionQueryBuilderDsl> AsSetCountry(
+            Func<commercetools.Sdk.Api.Predicates.Query.McpServers.McpServerSetCountryActionQueryBuilderDsl, CombinationQueryPredicate<commercetools.Sdk.Api.Predicates.Query.McpServers.McpServerSetCountryActionQueryBuilderDsl>> fn)
+        {
+            return new CombinationQueryPredicate<McpServerUpdateActionQueryBuilderDsl>(fn.Invoke(commercetools.Sdk.Api.Predicates.Query.McpServers.McpServerSetCountryActionQueryBuilderDsl.Of()),
+                McpServerUpdateActionQueryBuilderDsl.Of);
+        }
+        public CombinationQueryPredicate<McpServerUpdateActionQueryBuilderDsl> AsSetCurrencyCode(
+            Func<commercetools.Sdk.Api.Predicates.Query.McpServers.McpServerSetCurrencyCodeActionQueryBuilderDsl, CombinationQueryPredicate<commercetools.Sdk.Api.Predicates.Query.McpServers.McpServerSetCurrencyCodeActionQueryBuilderDsl>> fn)
+        {
+            return new CombinationQueryPredicate<McpServerUpdateActionQueryBuilderDsl>(fn.Invoke(commercetools.Sdk.Api.Predicates.Query.McpServers.McpServerSetCurrencyCodeActionQueryBuilderDsl.Of()),
+                McpServerUpdateActionQueryBuilderDsl.Of);
+        }
         public CombinationQueryPredicate<McpServerUpdateActionQueryBuilderDsl> AsSetDescription(
             Func<commercetools.Sdk.Api.Predicates.Query.McpServers.McpServerSetDescriptionActionQueryBuilderDsl, CombinationQueryPredicate<commercetools.Sdk.Api.Predicates.Query.McpServers.McpServerSetDescriptionActionQueryBuilderDsl>> fn)
         {
             return new CombinationQueryPredicate<McpServerUpdateActionQueryBuilderDsl>(fn.Invoke(commercetools.Sdk.Api.Predicates.Query.McpServers.McpServerSetDescriptionActionQueryBuilderDsl.Of()),
+                McpServerUpdateActionQueryBuilderDsl.Of);
+        }
+        public CombinationQueryPredicate<McpServerUpdateActionQueryBuilderDsl> AsSetDistributionChannel(
+            Func<commercetools.Sdk.Api.Predicates.Query.McpServers.McpServerSetDistributionChannelActionQueryBuilderDsl, CombinationQueryPredicate<commercetools.Sdk.Api.Predicates.Query.McpServers.McpServerSetDistributionChannelActionQueryBuilderDsl>> fn)
+        {
+            return new CombinationQueryPredicate<McpServerUpdateActionQueryBuilderDsl>(fn.Invoke(commercetools.Sdk.Api.Predicates.Query.McpServers.McpServerSetDistributionChannelActionQueryBuilderDsl.Of()),
+                McpServerUpdateActionQueryBuilderDsl.Of);
+        }
+        public CombinationQueryPredicate<McpServerUpdateActionQueryBuilderDsl> AsSetInventoryMode(
+            Func<commercetools.Sdk.Api.Predicates.Query.McpServers.McpServerSetInventoryModeActionQueryBuilderDsl, CombinationQueryPredicate<commercetools.Sdk.Api.Predicates.Query.McpServers.McpServerSetInventoryModeActionQueryBuilderDsl>> fn)
+        {
+            return new CombinationQueryPredicate<McpServerUpdateActionQueryBuilderDsl>(fn.Invoke(commercetools.Sdk.Api.Predicates.Query.McpServers.McpServerSetInventoryModeActionQueryBuilderDsl.Of()),
                 McpServerUpdateActionQueryBuilderDsl.Of);
         }
         public CombinationQueryPredicate<McpServerUpdateActionQueryBuilderDsl> AsSetJsonOutputFiltering(
@@ -64,16 +88,40 @@ namespace commercetools.Sdk.Api.Predicates.Query.McpServers
             return new CombinationQueryPredicate<McpServerUpdateActionQueryBuilderDsl>(fn.Invoke(commercetools.Sdk.Api.Predicates.Query.McpServers.McpServerSetJsonOutputFilteringActionQueryBuilderDsl.Of()),
                 McpServerUpdateActionQueryBuilderDsl.Of);
         }
+        public CombinationQueryPredicate<McpServerUpdateActionQueryBuilderDsl> AsSetLocale(
+            Func<commercetools.Sdk.Api.Predicates.Query.McpServers.McpServerSetLocaleActionQueryBuilderDsl, CombinationQueryPredicate<commercetools.Sdk.Api.Predicates.Query.McpServers.McpServerSetLocaleActionQueryBuilderDsl>> fn)
+        {
+            return new CombinationQueryPredicate<McpServerUpdateActionQueryBuilderDsl>(fn.Invoke(commercetools.Sdk.Api.Predicates.Query.McpServers.McpServerSetLocaleActionQueryBuilderDsl.Of()),
+                McpServerUpdateActionQueryBuilderDsl.Of);
+        }
         public CombinationQueryPredicate<McpServerUpdateActionQueryBuilderDsl> AsSetName(
             Func<commercetools.Sdk.Api.Predicates.Query.McpServers.McpServerSetNameActionQueryBuilderDsl, CombinationQueryPredicate<commercetools.Sdk.Api.Predicates.Query.McpServers.McpServerSetNameActionQueryBuilderDsl>> fn)
         {
             return new CombinationQueryPredicate<McpServerUpdateActionQueryBuilderDsl>(fn.Invoke(commercetools.Sdk.Api.Predicates.Query.McpServers.McpServerSetNameActionQueryBuilderDsl.Of()),
                 McpServerUpdateActionQueryBuilderDsl.Of);
         }
+        public CombinationQueryPredicate<McpServerUpdateActionQueryBuilderDsl> AsSetRequireStockForChannel(
+            Func<commercetools.Sdk.Api.Predicates.Query.McpServers.McpServerSetRequireStockForChannelActionQueryBuilderDsl, CombinationQueryPredicate<commercetools.Sdk.Api.Predicates.Query.McpServers.McpServerSetRequireStockForChannelActionQueryBuilderDsl>> fn)
+        {
+            return new CombinationQueryPredicate<McpServerUpdateActionQueryBuilderDsl>(fn.Invoke(commercetools.Sdk.Api.Predicates.Query.McpServers.McpServerSetRequireStockForChannelActionQueryBuilderDsl.Of()),
+                McpServerUpdateActionQueryBuilderDsl.Of);
+        }
         public CombinationQueryPredicate<McpServerUpdateActionQueryBuilderDsl> AsSetState(
             Func<commercetools.Sdk.Api.Predicates.Query.McpServers.McpServerSetStateActionQueryBuilderDsl, CombinationQueryPredicate<commercetools.Sdk.Api.Predicates.Query.McpServers.McpServerSetStateActionQueryBuilderDsl>> fn)
         {
             return new CombinationQueryPredicate<McpServerUpdateActionQueryBuilderDsl>(fn.Invoke(commercetools.Sdk.Api.Predicates.Query.McpServers.McpServerSetStateActionQueryBuilderDsl.Of()),
+                McpServerUpdateActionQueryBuilderDsl.Of);
+        }
+        public CombinationQueryPredicate<McpServerUpdateActionQueryBuilderDsl> AsSetStore(
+            Func<commercetools.Sdk.Api.Predicates.Query.McpServers.McpServerSetStoreActionQueryBuilderDsl, CombinationQueryPredicate<commercetools.Sdk.Api.Predicates.Query.McpServers.McpServerSetStoreActionQueryBuilderDsl>> fn)
+        {
+            return new CombinationQueryPredicate<McpServerUpdateActionQueryBuilderDsl>(fn.Invoke(commercetools.Sdk.Api.Predicates.Query.McpServers.McpServerSetStoreActionQueryBuilderDsl.Of()),
+                McpServerUpdateActionQueryBuilderDsl.Of);
+        }
+        public CombinationQueryPredicate<McpServerUpdateActionQueryBuilderDsl> AsSetSupplyChannel(
+            Func<commercetools.Sdk.Api.Predicates.Query.McpServers.McpServerSetSupplyChannelActionQueryBuilderDsl, CombinationQueryPredicate<commercetools.Sdk.Api.Predicates.Query.McpServers.McpServerSetSupplyChannelActionQueryBuilderDsl>> fn)
+        {
+            return new CombinationQueryPredicate<McpServerUpdateActionQueryBuilderDsl>(fn.Invoke(commercetools.Sdk.Api.Predicates.Query.McpServers.McpServerSetSupplyChannelActionQueryBuilderDsl.Of()),
                 McpServerUpdateActionQueryBuilderDsl.Of);
         }
         public CombinationQueryPredicate<McpServerUpdateActionQueryBuilderDsl> AsSetToolCustomizations(

@@ -182,6 +182,12 @@ namespace commercetools.Sdk.Api.Predicates.Query.Products
                 ProductProjectionQueryBuilderDsl.Of);
         }
 
+        public IComparisonPredicateBuilder<ProductProjectionQueryBuilderDsl, string> TaxClass()
+        {
+            return new ComparisonPredicateBuilder<ProductProjectionQueryBuilderDsl, string>(BinaryQueryPredicate.Of().Left(new ConstantQueryPredicate("taxClass")),
+            p => new CombinationQueryPredicate<ProductProjectionQueryBuilderDsl>(p, ProductProjectionQueryBuilderDsl.Of),
+            PredicateFormatter.Format);
+        }
         public CombinationQueryPredicate<ProductProjectionQueryBuilderDsl> State(
             Func<commercetools.Sdk.Api.Predicates.Query.States.StateReferenceQueryBuilderDsl, CombinationQueryPredicate<commercetools.Sdk.Api.Predicates.Query.States.StateReferenceQueryBuilderDsl>> fn)
         {

@@ -16,6 +16,30 @@ namespace commercetools.Sdk.Api.Models.McpServers
         [Description("read_all")]
         ReadAll,
 
+        [Description("search_catalog")]
+        SearchCatalog,
+
+        [Description("lookup_catalog")]
+        LookupCatalog,
+
+        [Description("get_product")]
+        GetProduct,
+
+        [Description("create_cart")]
+        CreateCart,
+
+        [Description("get_cart")]
+        GetCart,
+
+        [Description("update_cart")]
+        UpdateCart,
+
+        [Description("cancel_cart")]
+        CancelCart,
+
+        [Description("get_order")]
+        GetOrder,
+
         [Description("create_applications")]
         CreateApplications,
 
@@ -406,6 +430,30 @@ namespace commercetools.Sdk.Api.Models.McpServers
         public static IMcpServerTool ReadAll = new McpServerToolWrapper
         { Value = McpServerTool.ReadAll, JsonName = "read_all" };
 
+        public static IMcpServerTool SearchCatalog = new McpServerToolWrapper
+        { Value = McpServerTool.SearchCatalog, JsonName = "search_catalog" };
+
+        public static IMcpServerTool LookupCatalog = new McpServerToolWrapper
+        { Value = McpServerTool.LookupCatalog, JsonName = "lookup_catalog" };
+
+        public static IMcpServerTool GetProduct = new McpServerToolWrapper
+        { Value = McpServerTool.GetProduct, JsonName = "get_product" };
+
+        public static IMcpServerTool CreateCart = new McpServerToolWrapper
+        { Value = McpServerTool.CreateCart, JsonName = "create_cart" };
+
+        public static IMcpServerTool GetCart = new McpServerToolWrapper
+        { Value = McpServerTool.GetCart, JsonName = "get_cart" };
+
+        public static IMcpServerTool UpdateCart = new McpServerToolWrapper
+        { Value = McpServerTool.UpdateCart, JsonName = "update_cart" };
+
+        public static IMcpServerTool CancelCart = new McpServerToolWrapper
+        { Value = McpServerTool.CancelCart, JsonName = "cancel_cart" };
+
+        public static IMcpServerTool GetOrder = new McpServerToolWrapper
+        { Value = McpServerTool.GetOrder, JsonName = "get_order" };
+
         public static IMcpServerTool CreateApplications = new McpServerToolWrapper
         { Value = McpServerTool.CreateApplications, JsonName = "create_applications" };
 
@@ -774,6 +822,14 @@ namespace commercetools.Sdk.Api.Models.McpServers
             {
                  All ,
                  ReadAll ,
+                 SearchCatalog ,
+                 LookupCatalog ,
+                 GetProduct ,
+                 CreateCart ,
+                 GetCart ,
+                 UpdateCart ,
+                 CancelCart ,
+                 GetOrder ,
                  CreateApplications ,
                  ReadApplications ,
                  UpdateApplications ,

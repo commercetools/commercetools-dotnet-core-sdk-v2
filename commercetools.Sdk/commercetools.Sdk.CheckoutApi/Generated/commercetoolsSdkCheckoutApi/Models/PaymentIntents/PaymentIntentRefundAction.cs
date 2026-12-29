@@ -13,6 +13,8 @@ namespace commercetools.Sdk.CheckoutApi.Models.PaymentIntents
         public string TransactionId { get; set; }
 
         public string MerchantReference { get; set; }
+
+        public string RefundReason { get; set; }
         public PaymentIntentRefundAction()
         {
             this.Action = IPaymentIntentOperation.FindEnum("refundPayment");

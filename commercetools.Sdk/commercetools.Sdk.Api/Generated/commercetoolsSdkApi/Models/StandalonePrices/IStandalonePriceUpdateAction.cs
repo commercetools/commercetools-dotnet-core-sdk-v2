@@ -16,6 +16,7 @@ namespace commercetools.Sdk.Api.Models.StandalonePrices
     [SubTypeDiscriminator("setDiscountedPrice", typeof(commercetools.Sdk.Api.Models.StandalonePrices.StandalonePriceSetDiscountedPriceAction))]
     [SubTypeDiscriminator("setKey", typeof(commercetools.Sdk.Api.Models.StandalonePrices.StandalonePriceSetKeyAction))]
     [SubTypeDiscriminator("setPriceTiers", typeof(commercetools.Sdk.Api.Models.StandalonePrices.StandalonePriceSetPriceTiersAction))]
+    [SubTypeDiscriminator("setTaxBasis", typeof(commercetools.Sdk.Api.Models.StandalonePrices.StandalonePriceSetTaxBasisAction))]
     [SubTypeDiscriminator("setValidFrom", typeof(commercetools.Sdk.Api.Models.StandalonePrices.StandalonePriceSetValidFromAction))]
     [SubTypeDiscriminator("setValidFromAndUntil", typeof(commercetools.Sdk.Api.Models.StandalonePrices.StandalonePriceSetValidFromAndUntilAction))]
     [SubTypeDiscriminator("setValidUntil", typeof(commercetools.Sdk.Api.Models.StandalonePrices.StandalonePriceSetValidUntilAction))]
@@ -86,6 +87,12 @@ namespace commercetools.Sdk.Api.Models.StandalonePrices
         static commercetools.Sdk.Api.Models.StandalonePrices.StandalonePriceSetPriceTiersAction SetPriceTiers(Action<commercetools.Sdk.Api.Models.StandalonePrices.StandalonePriceSetPriceTiersAction> init = null)
         {
             var t = new commercetools.Sdk.Api.Models.StandalonePrices.StandalonePriceSetPriceTiersAction();
+            init?.Invoke(t);
+            return t;
+        }
+        static commercetools.Sdk.Api.Models.StandalonePrices.StandalonePriceSetTaxBasisAction SetTaxBasis(Action<commercetools.Sdk.Api.Models.StandalonePrices.StandalonePriceSetTaxBasisAction> init = null)
+        {
+            var t = new commercetools.Sdk.Api.Models.StandalonePrices.StandalonePriceSetTaxBasisAction();
             init?.Invoke(t);
             return t;
         }

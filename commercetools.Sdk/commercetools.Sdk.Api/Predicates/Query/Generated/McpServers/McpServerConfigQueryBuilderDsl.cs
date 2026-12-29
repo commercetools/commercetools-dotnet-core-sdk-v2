@@ -28,5 +28,11 @@ namespace commercetools.Sdk.Api.Predicates.Query.McpServers
             return new CombinationQueryPredicate<McpServerConfigQueryBuilderDsl>(fn.Invoke(commercetools.Sdk.Api.Predicates.Query.McpServers.CommerceMcpServerConfigQueryBuilderDsl.Of()),
                 McpServerConfigQueryBuilderDsl.Of);
         }
+        public CombinationQueryPredicate<McpServerConfigQueryBuilderDsl> AsUcpShopperMcp(
+            Func<commercetools.Sdk.Api.Predicates.Query.McpServers.UCPShopperMcpServerConfigQueryBuilderDsl, CombinationQueryPredicate<commercetools.Sdk.Api.Predicates.Query.McpServers.UCPShopperMcpServerConfigQueryBuilderDsl>> fn)
+        {
+            return new CombinationQueryPredicate<McpServerConfigQueryBuilderDsl>(fn.Invoke(commercetools.Sdk.Api.Predicates.Query.McpServers.UCPShopperMcpServerConfigQueryBuilderDsl.Of()),
+                McpServerConfigQueryBuilderDsl.Of);
+        }
     }
 }

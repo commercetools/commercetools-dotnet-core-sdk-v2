@@ -90,6 +90,12 @@ namespace commercetools.Sdk.Api.Predicates.Query.Products
                 ProductQueryBuilderDsl.Of);
         }
 
+        public IComparisonPredicateBuilder<ProductQueryBuilderDsl, string> TaxClass()
+        {
+            return new ComparisonPredicateBuilder<ProductQueryBuilderDsl, string>(BinaryQueryPredicate.Of().Left(new ConstantQueryPredicate("taxClass")),
+            p => new CombinationQueryPredicate<ProductQueryBuilderDsl>(p, ProductQueryBuilderDsl.Of),
+            PredicateFormatter.Format);
+        }
         public CombinationQueryPredicate<ProductQueryBuilderDsl> State(
             Func<commercetools.Sdk.Api.Predicates.Query.States.StateReferenceQueryBuilderDsl, CombinationQueryPredicate<commercetools.Sdk.Api.Predicates.Query.States.StateReferenceQueryBuilderDsl>> fn)
         {
